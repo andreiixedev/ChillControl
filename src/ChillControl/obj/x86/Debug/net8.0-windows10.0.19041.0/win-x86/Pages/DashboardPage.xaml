@@ -1,0 +1,155 @@
+﻿<Page
+    x:Class="AntecChillControl.Pages.DashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:AntecChillControl.Controls">
+
+    <ScrollViewer Padding="28,20,28,28">
+        <StackPanel Spacing="18">
+
+            <StackPanel Spacing="2">
+                <TextBlock Style="{StaticResource PageTitleStyle}" Text="Dashboard" />
+                <TextBlock x:ConnectionId='14'
+                    x:Name="SubtitleText"
+                    Style="{StaticResource PageSubtitleStyle}"
+                    Text="Live status of your ChillControl cooler." />
+            </StackPanel>
+
+            <InfoBar x:ConnectionId='2'
+                x:Name="ConnectionBar"
+                IsClosable="False"
+                IsOpen="False"
+                Severity="Informational"
+                Title="Device status" />
+
+            <InfoBar x:ConnectionId='3'
+                x:Name="AlarmBar"
+                IsClosable="True"
+                IsOpen="False"
+                Severity="Warning"
+                Title="Alarm" />
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <Grid ColumnSpacing="20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Style="{StaticResource CardTitleStyle}" Text="RUNNING MODE" />
+                        <ComboBox x:ConnectionId='12'
+                            x:Name="ModeCombo"
+                            MinWidth="220"
+                                                                         >
+                            <ComboBoxItem Content="Custom" Tag="0" />
+                            <ComboBoxItem Content="Silent" Tag="1" />
+                            <ComboBoxItem Content="Extreme" Tag="2" />
+                        </ComboBox>
+                        <TextBlock x:ConnectionId='13'
+                            x:Name="ModeDescription"
+                            Style="{StaticResource SettingDescriptionStyle}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="4">
+                        <TextBlock
+                            HorizontalAlignment="Right"
+                            Style="{StaticResource CaptionStyle}"
+                            Text="Last reading" />
+                        <TextBlock x:ConnectionId='11'
+                            x:Name="LastReadingText"
+                            HorizontalAlignment="Right"
+                            FontSize="13"
+                            FontWeight="SemiBold"
+                            Text="—" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid ColumnSpacing="14" RowSpacing="14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource CardBorderStyle}" Padding="12">
+                    <controls:GaugeControl x:ConnectionId='10'
+                        x:Name="TempGauge"
+                        Title="LIQUID TEMPERATURE"
+                        Unit="°C"
+                        Minimum="0"
+                        Maximum="100"
+                        ValueFormat="0.0"
+                        AccentBrush="{StaticResource MetricTempBrush}"
+                        WarningThreshold="45"
+                        CriticalThreshold="55" />
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}" Padding="12">
+                    <controls:GaugeControl x:ConnectionId='9'
+                        x:Name="FanGauge"
+                        Title="FAN SPEED"
+                        Unit="RPM"
+                        Minimum="0"
+                        Maximum="3000"
+                        ValueFormat="0"
+                        AccentBrush="{StaticResource MetricFanBrush}" />
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}" Padding="12">
+                    <controls:GaugeControl x:ConnectionId='8'
+                        x:Name="PumpGauge"
+                        Title="PUMP SPEED"
+                        Unit="RPM"
+                        Minimum="0"
+                        Maximum="3000"
+                        ValueFormat="0"
+                        AccentBrush="{StaticResource MetricPumpBrush}" />
+                </Border>
+
+                <Border Grid.Column="3" Style="{StaticResource CardBorderStyle}" Padding="12">
+                    <controls:GaugeControl x:ConnectionId='7'
+                        x:Name="NoiseGauge"
+                        Title="SOUND LEVEL"
+                        Unit="dB"
+                        Minimum="0"
+                        Maximum="80"
+                        ValueFormat="0.0"
+                        AccentBrush="{StaticResource MetricNoiseBrush}"
+                        WarningThreshold="46.5"
+                        CriticalThreshold="53" />
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Session statistics" />
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Spacing="2">
+                            <TextBlock Style="{StaticResource CaptionStyle}" Text="Liquid minimum" />
+                            <TextBlock x:ConnectionId='6' x:Name="TempMinText" FontSize="20" FontWeight="SemiBold" Text="—" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="2">
+                            <TextBlock Style="{StaticResource CaptionStyle}" Text="Liquid maximum" />
+                            <TextBlock x:ConnectionId='5' x:Name="TempMaxText" FontSize="20" FontWeight="SemiBold" Text="—" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="2">
+                            <TextBlock Style="{StaticResource CaptionStyle}" Text="Liquid average" />
+                            <TextBlock x:ConnectionId='4' x:Name="TempAvgText" FontSize="20" FontWeight="SemiBold" Text="—" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>
+

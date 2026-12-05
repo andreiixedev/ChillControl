@@ -1,0 +1,158 @@
+<Page
+    x:Class="AntecChillControl.Pages.FanPumpPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:AntecChillControl.Controls">
+
+    <ScrollViewer Padding="28,20,28,28">
+        <StackPanel Spacing="16" MaxWidth="980" HorizontalAlignment="Left">
+
+            <StackPanel Spacing="2">
+                <TextBlock Style="{StaticResource PageTitleStyle}" Text="Fan &amp; Pump" />
+                <TextBlock Style="{StaticResource PageSubtitleStyle}"
+                           Text="RPM alarms and the custom-mode regulation curve." />
+            </StackPanel>
+
+            <Grid ColumnSpacing="14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource CardBorderStyle}" Padding="12">
+                    <controls:GaugeControl
+                        x:Name="FanGauge"
+                        Title="FAN SPEED"
+                        Unit="RPM"
+                        Minimum="0"
+                        Maximum="3000"
+                        ValueFormat="0"
+                        AccentBrush="{StaticResource MetricFanBrush}" />
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}" Padding="12">
+                    <controls:GaugeControl
+                        x:Name="PumpGauge"
+                        Title="PUMP SPEED"
+                        Unit="RPM"
+                        Minimum="0"
+                        Maximum="3000"
+                        ValueFormat="0"
+                        AccentBrush="{StaticResource MetricPumpBrush}" />
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Fan and pump alarms" />
+
+                    <Grid ColumnSpacing="16" RowSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="150" />
+                            <ColumnDefinition Width="150" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Style="{StaticResource CaptionStyle}" Text="Channel" />
+                        <TextBlock Grid.Column="1" Style="{StaticResource CaptionStyle}" Text="Threshold (RPM)" />
+                        <TextBlock Grid.Column="2" Style="{StaticResource CaptionStyle}" Text="Tolerance (RPM)" />
+
+                        <ToggleSwitch
+                            x:Name="FanAlarmToggle"
+                            Grid.Row="1"
+                            Header="Fan alarm"
+                            Toggled="FanAlarmToggle_Toggled" />
+                        <controls:NumericBox
+                            x:Name="FanThresholdBox"
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Minimum="0"
+                            Maximum="6000"
+                            ValueChanged="FanThresholdBox_ValueChanged" />
+                        <controls:NumericBox
+                            x:Name="FanToleranceBox"
+                            Grid.Row="1"
+                            Grid.Column="2"
+                            Minimum="0"
+                            Maximum="6000"
+                            ValueChanged="FanToleranceBox_ValueChanged" />
+
+                        <ToggleSwitch
+                            x:Name="PumpAlarmToggle"
+                            Grid.Row="2"
+                            Header="Pump alarm"
+                            Toggled="PumpAlarmToggle_Toggled" />
+                        <controls:NumericBox
+                            x:Name="PumpThresholdBox"
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Minimum="0"
+                            Maximum="6000"
+                            ValueChanged="PumpThresholdBox_ValueChanged" />
+                        <controls:NumericBox
+                            x:Name="PumpToleranceBox"
+                            Grid.Row="2"
+                            Grid.Column="2"
+                            Minimum="0"
+                            Maximum="6000"
+                            ValueChanged="PumpToleranceBox_ValueChanged" />
+                    </Grid>
+
+                    <TextBlock Style="{StaticResource CaptionStyle}"
+                               Text="An alarm fires when the measured RPM drops below threshold minus tolerance for the configured delay." />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="14">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Regulation" />
+
+                    <ComboBox
+                        x:Name="ModeCombo"
+                        Header="Running mode"
+                        MinWidth="240"
+                        SelectionChanged="ModeCombo_SelectionChanged">
+                        <ComboBoxItem Content="Custom" Tag="0" />
+                        <ComboBoxItem Content="Silent" Tag="1" />
+                        <ComboBoxItem Content="Extreme" Tag="2" />
+                    </ComboBox>
+
+                    <Grid ColumnSpacing="16" RowSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <controls:NumericBox
+                            x:Name="SetpointBox"
+                            Header="Setpoint (°C)"
+                            Minimum="20"
+                            Maximum="60"
+                            ValueChanged="SetpointBox_ValueChanged" />
+                        <controls:NumericBox
+                            x:Name="SensorInputBox"
+                            Grid.Column="1"
+                            Header="Sensor input (°C)"
+                            Minimum="5"
+                            Maximum="70"
+                            ValueChanged="SensorInputBox_ValueChanged" />
+                    </Grid>
+
+                    <TextBlock Style="{StaticResource CaptionStyle}"
+                               Text="In Custom mode the pump and fan follow a user-defined curve. Lower setpoints increase cooling but add noise. The Silent and Extreme presets override this curve on the device." />
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

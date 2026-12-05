@@ -1,0 +1,167 @@
+﻿<Page
+    x:Class="AntecChillControl.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:AntecChillControl.Controls">
+
+    <ScrollViewer Padding="28,20,28,28">
+        <StackPanel Spacing="16" MaxWidth="920" HorizontalAlignment="Left">
+
+            <StackPanel Spacing="2">
+                <TextBlock Style="{StaticResource PageTitleStyle}" Text="Settings" />
+                <TextBlock Style="{StaticResource PageSubtitleStyle}"
+                           Text="Application behaviour, appearance, logging and maintenance." />
+            </StackPanel>
+
+            <InfoBar x:ConnectionId='2'
+                x:Name="SavedBar"
+                IsClosable="True"
+                IsOpen="False"
+                Severity="Success"
+                Title="Saved" />
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="4">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Appearance" />
+
+                    <Grid ColumnSpacing="16" Padding="0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="220" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Style="{StaticResource SettingLabelStyle}" Text="Theme" />
+                            <TextBlock Style="{StaticResource SettingDescriptionStyle}"
+                                       Text="Follow Windows or force a light or dark interface." />
+                        </StackPanel>
+                        <ComboBox x:ConnectionId='19'
+                            x:Name="ThemeCombo"
+                            Grid.Column="1"
+                                                                          >
+                            <ComboBoxItem Content="Follow Windows" Tag="Default" />
+                            <ComboBoxItem Content="Light" Tag="Light" />
+                            <ComboBoxItem Content="Dark" Tag="Dark" />
+                        </ComboBox>
+                    </Grid>
+
+                    <ToggleSwitch x:ConnectionId='18'
+                        x:Name="FahrenheitToggle"
+                        Header="Use Fahrenheit"
+                                                           />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="4">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Startup and window" />
+
+                    <ToggleSwitch x:ConnectionId='14'
+                        x:Name="StartupToggle"
+                        Header="Run when I sign in to Windows"
+                                                        />
+
+                    <ToggleSwitch x:ConnectionId='15'
+                        x:Name="StartMinimizedToggle"
+                        Header="Start minimized to the notification area"
+                                                               />
+
+                    <ToggleSwitch x:ConnectionId='16'
+                        x:Name="MinimizeToTrayToggle"
+                        Header="Minimize to the notification area"
+                                                               />
+
+                    <ToggleSwitch x:ConnectionId='17'
+                        x:Name="CloseToTrayToggle"
+                        Header="Close button hides the window instead of exiting"
+                                                            />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="4">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Device and logging" />
+
+                    <ToggleSwitch x:ConnectionId='10'
+                        x:Name="DemoToggle"
+                        Header="Demo mode (simulated telemetry, no device required)"
+                                                     />
+
+                    <ToggleSwitch x:ConnectionId='11'
+                        x:Name="LogToggle"
+                        Header="Write a telemetry log file"
+                                                    />
+
+                    <Grid ColumnSpacing="16" Padding="0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="160" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Style="{StaticResource SettingLabelStyle}" Text="Log interval (seconds)" />
+                            <TextBlock Style="{StaticResource SettingDescriptionStyle}"
+                                       Text="How often a line is written to the daily log file." />
+                        </StackPanel>
+                        <controls:NumericBox x:ConnectionId='13'
+                            x:Name="LogIntervalBox"
+                            Grid.Column="1"
+                            Minimum="1"
+                            Maximum="3600"
+                                                                       />
+                    </Grid>
+
+                    <Grid ColumnSpacing="16" Padding="0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="160" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Style="{StaticResource SettingLabelStyle}" Text="Statistics window (minutes)" />
+                            <TextBlock Style="{StaticResource SettingDescriptionStyle}"
+                                       Text="Rolling window used by the dashboard and temperature page." />
+                        </StackPanel>
+                        <controls:NumericBox x:ConnectionId='12'
+                            x:Name="StatsWindowBox"
+                            Grid.Column="1"
+                            Minimum="1"
+                            Maximum="120"
+                                                                       />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="USB driver" />
+
+                    <TextBlock x:ConnectionId='6' x:Name="DriverStatusText"
+                               Style="{StaticResource SettingDescriptionStyle}"
+                               Text="" />
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button x:ConnectionId='7' Content="Install / repair driver"                             />
+                        <Button x:ConnectionId='8' Content="Check driver status"                           />
+                        <Button x:ConnectionId='9' Content="Uninstall driver"                               />
+                    </StackPanel>
+
+                    <TextBlock Style="{StaticResource CaptionStyle}"
+                               Text="Uses the signed USBXpress package from the Driver folder. Installing or removing it requires administrator rights." />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Maintenance" />
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button x:ConnectionId='4' Content="Open data folder"                              />
+                        <Button x:ConnectionId='5' Content="Reset all settings"                             />
+                    </StackPanel>
+
+                    <TextBlock x:ConnectionId='3' x:Name="PathText" Style="{StaticResource CaptionStyle}" Text="" />
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>
+

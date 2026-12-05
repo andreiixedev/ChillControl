@@ -1,0 +1,166 @@
+<Page
+    x:Class="AntecChillControl.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:AntecChillControl.Controls">
+
+    <ScrollViewer Padding="28,20,28,28">
+        <StackPanel Spacing="16" MaxWidth="920" HorizontalAlignment="Left">
+
+            <StackPanel Spacing="2">
+                <TextBlock Style="{StaticResource PageTitleStyle}" Text="Settings" />
+                <TextBlock Style="{StaticResource PageSubtitleStyle}"
+                           Text="Application behaviour, appearance, logging and maintenance." />
+            </StackPanel>
+
+            <InfoBar
+                x:Name="SavedBar"
+                IsClosable="True"
+                IsOpen="False"
+                Severity="Success"
+                Title="Saved" />
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="4">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Appearance" />
+
+                    <Grid ColumnSpacing="16" Padding="0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="220" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Style="{StaticResource SettingLabelStyle}" Text="Theme" />
+                            <TextBlock Style="{StaticResource SettingDescriptionStyle}"
+                                       Text="Follow Windows or force a light or dark interface." />
+                        </StackPanel>
+                        <ComboBox
+                            x:Name="ThemeCombo"
+                            Grid.Column="1"
+                            SelectionChanged="ThemeCombo_SelectionChanged">
+                            <ComboBoxItem Content="Follow Windows" Tag="Default" />
+                            <ComboBoxItem Content="Light" Tag="Light" />
+                            <ComboBoxItem Content="Dark" Tag="Dark" />
+                        </ComboBox>
+                    </Grid>
+
+                    <ToggleSwitch
+                        x:Name="FahrenheitToggle"
+                        Header="Use Fahrenheit"
+                        Toggled="FahrenheitToggle_Toggled" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="4">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Startup and window" />
+
+                    <ToggleSwitch
+                        x:Name="StartupToggle"
+                        Header="Run when I sign in to Windows"
+                        Toggled="StartupToggle_Toggled" />
+
+                    <ToggleSwitch
+                        x:Name="StartMinimizedToggle"
+                        Header="Start minimized to the notification area"
+                        Toggled="StartMinimizedToggle_Toggled" />
+
+                    <ToggleSwitch
+                        x:Name="MinimizeToTrayToggle"
+                        Header="Minimize to the notification area"
+                        Toggled="MinimizeToTrayToggle_Toggled" />
+
+                    <ToggleSwitch
+                        x:Name="CloseToTrayToggle"
+                        Header="Close button hides the window instead of exiting"
+                        Toggled="CloseToTrayToggle_Toggled" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="4">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Device and logging" />
+
+                    <ToggleSwitch
+                        x:Name="DemoToggle"
+                        Header="Demo mode (simulated telemetry, no device required)"
+                        Toggled="DemoToggle_Toggled" />
+
+                    <ToggleSwitch
+                        x:Name="LogToggle"
+                        Header="Write a telemetry log file"
+                        Toggled="LogToggle_Toggled" />
+
+                    <Grid ColumnSpacing="16" Padding="0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="160" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Style="{StaticResource SettingLabelStyle}" Text="Log interval (seconds)" />
+                            <TextBlock Style="{StaticResource SettingDescriptionStyle}"
+                                       Text="How often a line is written to the daily log file." />
+                        </StackPanel>
+                        <controls:NumericBox
+                            x:Name="LogIntervalBox"
+                            Grid.Column="1"
+                            Minimum="1"
+                            Maximum="3600"
+                            ValueChanged="LogIntervalBox_ValueChanged" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="16" Padding="0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="160" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Style="{StaticResource SettingLabelStyle}" Text="Statistics window (minutes)" />
+                            <TextBlock Style="{StaticResource SettingDescriptionStyle}"
+                                       Text="Rolling window used by the dashboard and temperature page." />
+                        </StackPanel>
+                        <controls:NumericBox
+                            x:Name="StatsWindowBox"
+                            Grid.Column="1"
+                            Minimum="1"
+                            Maximum="120"
+                            ValueChanged="StatsWindowBox_ValueChanged" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="USB driver" />
+
+                    <TextBlock x:Name="DriverStatusText"
+                               Style="{StaticResource SettingDescriptionStyle}"
+                               Text="" />
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button Content="Install / repair driver" Click="InstallDriver_Click" />
+                        <Button Content="Check driver status" Click="CheckDriver_Click" />
+                        <Button Content="Uninstall driver" Click="UninstallDriver_Click" />
+                    </StackPanel>
+
+                    <TextBlock Style="{StaticResource CaptionStyle}"
+                               Text="Uses the signed USBXpress package from the Driver folder. Installing or removing it requires administrator rights." />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Maintenance" />
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button Content="Open data folder" Click="OpenDataFolder_Click" />
+                        <Button Content="Reset all settings" Click="ResetSettings_Click" />
+                    </StackPanel>
+
+                    <TextBlock x:Name="PathText" Style="{StaticResource CaptionStyle}" Text="" />
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>
