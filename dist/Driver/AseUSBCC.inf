@@ -1,0 +1,79 @@
+; Asetek USB Driver
+; Copyright (c) 2011, Asetek Inc.
+
+
+[Version]
+Signature=$WINDOWS NT$
+Class=USB
+ClassGUID={36fc9e60-c465-11cf-8056-444553540000}
+Provider=%MFGNAME%
+DriverVer=05/23/2011,3.2
+CatalogFile=aseusbcc.cat
+
+[Manufacturer]
+%MFGNAME%=DeviceList, NTamd64
+
+[DestinationDirs]
+DefaultDestDir=10		;System32\Drivers
+DriverCopyFiles=10		,System32\Drivers
+
+[SourceDisksNames.x86]
+1=%INSTDISK%,,,
+
+[SourceDisksFiles.x86]
+AseUSBCC.sys=1,\x86
+SiLib.sys=1,\x86
+
+[SourceDisksNames.amd64]
+1=%INSTDISK%,,,
+
+[SourceDisksFiles.amd64]
+AseUSBCC.sys=1,\x64
+SiLib.sys=1,\x64
+
+[DeviceList]
+%DESCRIPTION%=DriverInstall,USB\VID_2433&PID_B111
+
+[DeviceList.NTamd64]
+%DESCRIPTION%=DriverInstall,USB\VID_2433&PID_B111
+
+[ControlFlags]
+ExcludeFromSelect=*
+
+;------------------------------------------------------------------------------
+;  Windows 2000 Sections
+;------------------------------------------------------------------------------
+
+
+[DriverInstall.NT]
+CopyFiles=DriverCopyFiles
+
+[DriverCopyFiles]
+AseUSBCC.sys,,,2
+SiLib.sys,,,2
+
+[DriverInstall.NT.Services]
+AddService=ASEUSBCC,2,DriverService
+
+[DriverService]
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%10%\system32\drivers\AseUSBCC.sys
+
+[DriverInstall.nt.hw]
+AddReg=DriverHwAddReg
+
+[DriverHwAddReg]
+HKR,,FriendlyName,,%FRIENDLYNAME%
+
+
+;------------------------------------------------------------------------------
+;  String Definitions
+;------------------------------------------------------------------------------
+
+[Strings]
+MFGNAME="Asetek"
+INSTDISK="Chill Control 5 Driver Installation "
+DESCRIPTION="Antec CC"
+FRIENDLYNAME="Antec CC"
