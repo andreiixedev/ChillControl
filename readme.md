@@ -1,8 +1,6 @@
 <div align="center">
 <img src="docs/logo/applogo.png" width="30%">
 
-![Last Commit](https://img.shields.io/github/last-commit/andreiixedev/ChillControl?style=for-the-badge&logo=git&logoColor=white)
-![GitHub License](https://img.shields.io/github/license/andreiixedev/ChillControl?style=for-the-badge&logo=opensourceinitiative&logoColor=white)
 ![Windows](https://img.shields.io/badge/Platform-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![WinUI 3](https://img.shields.io/badge/UI-WinUI%203-0078D4?style=for-the-badge&logo=windows&logoColor=white)
 ![CSharp](https://img.shields.io/badge/Language-C%23-512BD4?style=for-the-badge&logo=csharp&logoColor=white)
