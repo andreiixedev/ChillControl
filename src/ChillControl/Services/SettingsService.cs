@@ -96,6 +96,15 @@ public sealed class SettingsService
 
         if (s.Theme is not ("Default" or "Light" or "Dark")) s.Theme = "Default";
 
+        if (s.TrayTemperatureSource is not ("Cpu" or "Liquid" or "Alternate" or "Off"))
+            s.TrayTemperatureSource = "Cpu";
+
+        s.NotificationTitle = (s.NotificationTitle ?? string.Empty).Trim();
+        if (s.NotificationTitle.Length == 0)
+            s.NotificationTitle = "ChillControl";
+        if (s.NotificationTitle.Length > 60)
+            s.NotificationTitle = s.NotificationTitle[..60];
+
         return s;
     }
 }

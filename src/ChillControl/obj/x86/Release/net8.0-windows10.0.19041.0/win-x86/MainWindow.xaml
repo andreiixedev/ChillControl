@@ -10,7 +10,7 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Custom title bar drag region. Interactive content lives in the pages. -->
+        <!-- Custom title bar drag region. -->
         <Grid x:ConnectionId='3'
             x:Name="TitleBar"
             Grid.Row="0"

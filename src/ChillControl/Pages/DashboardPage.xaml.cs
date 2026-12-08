@@ -26,6 +26,8 @@ public sealed partial class DashboardPage : Page
         App.Device.StatusChanged += Device_StatusChanged;
         App.Device.AlarmTriggered -= Device_AlarmTriggered;
         App.Device.AlarmTriggered += Device_AlarmTriggered;
+        App.CpuTemperature.Changed -= CpuTemperature_Changed;
+        App.CpuTemperature.Changed += CpuTemperature_Changed;
         App.Settings.Changed -= Settings_Changed;
         App.Settings.Changed += Settings_Changed;
 
@@ -46,6 +48,7 @@ public sealed partial class DashboardPage : Page
         App.Device.SampleReceived -= Device_SampleReceived;
         App.Device.StatusChanged -= Device_StatusChanged;
         App.Device.AlarmTriggered -= Device_AlarmTriggered;
+        App.CpuTemperature.Changed -= CpuTemperature_Changed;
         App.Settings.Changed -= Settings_Changed;
     }
 
@@ -71,6 +74,7 @@ public sealed partial class DashboardPage : Page
         NoiseGauge.Title = ChannelNames.Temp2;
 
         UpdateTemperatureGauge(s);
+        UpdateCpuGauge(s);
     }
 
     /// Nugget
@@ -92,6 +96,44 @@ public sealed partial class DashboardPage : Page
             TempGauge.WarningThreshold = 45;
             TempGauge.CriticalThreshold = 55;
         }
+    }
+
+    private void UpdateCpuGauge(AppSettings s)
+    {
+        var celsius = App.CpuTemperature.Celsius;
+        var available = celsius is not null;
+
+        CpuCard.Visibility = available ? Visibility.Visible : Visibility.Collapsed;
+        CpuColumn.Width = available
+            ? new GridLength(1, GridUnitType.Star)
+            : new GridLength(0);
+
+        if (celsius is null)
+        {
+            CpuGauge.Value = double.NaN;
+            CpuGauge.Subtitle = string.Empty;
+            return;
+        }
+
+        CpuGauge.Unit = s.TemperatureUnit;
+
+        if (s.Fahrenheit)
+        {
+            CpuGauge.Minimum = 32;
+            CpuGauge.Maximum = 212;
+            CpuGauge.WarningThreshold = s.DisplayTemperature(75);
+            CpuGauge.CriticalThreshold = s.DisplayTemperature(90);
+        }
+        else
+        {
+            CpuGauge.Minimum = 0;
+            CpuGauge.Maximum = 100;
+            CpuGauge.WarningThreshold = 75;
+            CpuGauge.CriticalThreshold = 90;
+        }
+
+        CpuGauge.Value = s.DisplayTemperature(celsius.Value);
+        CpuGauge.Subtitle = App.CpuTemperature.Source;
     }
 
     private void LoadMode()
@@ -128,6 +170,11 @@ public sealed partial class DashboardPage : Page
         DispatcherQueue.TryEnqueue(() => UpdateStatus(status));
     }
 
+    private void CpuTemperature_Changed(object? sender, EventArgs e)
+    {
+        DispatcherQueue.TryEnqueue(() => UpdateCpuGauge(App.Settings.Current));
+    }
+
     private void Device_AlarmTriggered(object? sender, AlarmEventArgs e)
     {
         DispatcherQueue.TryEnqueue(() =>
@@ -152,6 +199,7 @@ public sealed partial class DashboardPage : Page
         FanGauge.Value = sample.FanRpm;
         PumpGauge.Value = sample.PumpRpm;
         NoiseGauge.Value = sample.NoiseDb;
+        UpdateCpuGauge(s);
 
         LastReadingText.Text = sample.Timestamp.ToString("HH:mm:ss");
     }

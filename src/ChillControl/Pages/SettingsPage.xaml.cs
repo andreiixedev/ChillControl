@@ -19,6 +19,7 @@ public sealed partial class SettingsPage : Page
         InitializeComponent();
         NumericInputHelper.EnableClickAwayDeselect(this);
         Loaded += OnLoaded;
+        Unloaded += OnUnloaded;
     }
 
     private App App => (App)Application.Current;
@@ -26,6 +27,34 @@ public sealed partial class SettingsPage : Page
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
         LoadFromSettings();
+        App.CpuTemperature.Changed += CpuTemperature_Changed;
+        UpdateCpuSensorStatus();
+    }
+
+    private void OnUnloaded(object sender, RoutedEventArgs e)
+    {
+        App.CpuTemperature.Changed -= CpuTemperature_Changed;
+    }
+
+    private void CpuTemperature_Changed(object? sender, EventArgs e)
+    {
+        DispatcherQueue.TryEnqueue(UpdateCpuSensorStatus);
+    }
+
+    private void UpdateCpuSensorStatus()
+    {
+        var cpu = App.CpuTemperature;
+        var unit = App.Settings.Current.TemperatureUnit;
+
+        if (cpu.Celsius is not { } celsius)
+        {
+            CpuSensorStatusText.Text = $"CPU temperature unavailable. {cpu.Status}";
+            return;
+        }
+
+        var name = string.IsNullOrWhiteSpace(cpu.CpuName) ? string.Empty : $" · {cpu.CpuName}";
+        CpuSensorStatusText.Text =
+            $"CPU sensor: {App.Settings.Current.DisplayTemperature(celsius):0.0}{unit} via {cpu.Source}{name}";
     }
 
     private void LoadFromSettings()
@@ -35,6 +64,10 @@ public sealed partial class SettingsPage : Page
 
         SelectTheme(s.Theme);
         FahrenheitToggle.IsOn = s.Fahrenheit;
+        SelectTrayTemperature(s.TrayTemperatureSource);
+
+        NotificationsToggle.IsOn = s.NotificationsEnabled;
+        NotificationTitleBox.Text = s.NotificationTitle;
 
         StartupToggle.IsOn = StartupService.IsEnabled() || s.RunOnStartup;
         StartMinimizedToggle.IsOn = s.StartMinimized;
@@ -50,6 +83,17 @@ public sealed partial class SettingsPage : Page
 
         _initializing = false;
         UpdateDriverStatus();
+        UpdateCpuSensorStatus();
+        UpdatePawnIoStatus();
+    }
+
+    private void UpdatePawnIoStatus()
+    {
+        var version = PawnIoInstaller.InstalledVersion;
+
+        PawnIoStatusText.Text = version is not null
+            ? $"PawnIO {version} is installed. CPU temperature is read directly from the processor."
+            : "PawnIO is not installed. CPU temperature stays hidden until the driver is downloaded and installed.";
     }
 
     private void UpdateDriverStatus()
@@ -197,6 +241,55 @@ public sealed partial class SettingsPage : Page
         }
     }
 
+    private async void InstallPawnIo_Click(object sender, RoutedEventArgs e)
+    {
+        InstallPawnIoButton.IsEnabled = false;
+        PawnIoProgress.Visibility = Visibility.Visible;
+        PawnIoStatusText.Text = "Preparing the PawnIO driver...";
+
+        var progress = new Progress<string>(text => PawnIoStatusText.Text = text);
+        var result = await PawnIoInstaller.InstallAsync(progress);
+
+        PawnIoProgress.Visibility = Visibility.Collapsed;
+        InstallPawnIoButton.IsEnabled = true;
+        UpdatePawnIoStatus();
+
+        if (!result.Success)
+        {
+            await ShowDriverTextAsync("CPU sensor driver", result.Message);
+            return;
+        }
+
+        App.CpuTemperature.Retry();
+        UpdateCpuSensorStatus();
+        await ShowDriverTextAsync("CPU sensor driver", result.Message);
+    }
+
+    private async void CheckPawnIo_Click(object sender, RoutedEventArgs e)
+    {
+        var version = PawnIoInstaller.InstalledVersion;
+        var unit = App.Settings.Current.TemperatureUnit;
+        var cpu = App.CpuTemperature;
+
+        var lines = new List<string>
+        {
+            version is not null
+                ? $"PawnIO driver: installed (version {version})."
+                : "PawnIO driver: not installed.",
+            $"CPU sensor: {cpu.Status}"
+        };
+
+        if (cpu.Celsius is { } celsius)
+        {
+            var name = string.IsNullOrWhiteSpace(cpu.CpuName) ? string.Empty : $" · {cpu.CpuName}";
+            lines.Add(
+                $"Current reading: {App.Settings.Current.DisplayTemperature(celsius):0.0}{unit} " +
+                $"via {cpu.Source}{name}.");
+        }
+
+        await ShowDriverTextAsync("CPU sensor driver", string.Join(Environment.NewLine, lines));
+    }
+
     private void SelectTheme(string theme)
     {
         for (var i = 0; i < ThemeCombo.Items.Count; i++)
@@ -209,6 +302,21 @@ public sealed partial class SettingsPage : Page
         }
 
         ThemeCombo.SelectedIndex = 0;
+    }
+
+    private void SelectTrayTemperature(string source)
+    {
+        for (var i = 0; i < TrayTempCombo.Items.Count; i++)
+        {
+            if (TrayTempCombo.Items[i] is ComboBoxItem item &&
+                string.Equals(item.Tag as string, source, StringComparison.OrdinalIgnoreCase))
+            {
+                TrayTempCombo.SelectedIndex = i;
+                return;
+            }
+        }
+
+        TrayTempCombo.SelectedIndex = 0;
     }
 
     private void Persist(Action<AppSettings> mutate)
@@ -242,6 +350,67 @@ public sealed partial class SettingsPage : Page
         ShowSaved();
     }
 
+    private void TrayTempCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_initializing || TrayTempCombo.SelectedItem is not ComboBoxItem item || item.Tag is not string source)
+            return;
+
+        Persist(s => s.TrayTemperatureSource = source);
+        ShowSaved();
+    }
+
+    private void NotificationsToggle_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (_initializing)
+            return;
+
+        var value = NotificationsToggle.IsOn;
+        Persist(s => s.NotificationsEnabled = value);
+        ShowSaved();
+    }
+
+    private void NotificationTitleBox_LostFocus(object sender, RoutedEventArgs e)
+    {
+        if (_initializing)
+            return;
+
+        var title = (NotificationTitleBox.Text ?? string.Empty).Trim();
+        if (title.Length == 0)
+        {
+            title = "ChillControl";
+            NotificationTitleBox.Text = title;
+        }
+
+        Persist(s => s.NotificationTitle = title);
+        ShowSaved();
+    }
+
+    private async void TestNotification_Click(object sender, RoutedEventArgs e)
+    {
+        var settings = App.Settings.Current;
+        var title = string.IsNullOrWhiteSpace(settings.NotificationTitle)
+            ? "ChillControl"
+            : settings.NotificationTitle.Trim();
+
+        var shown = App.Notifications.Show(
+            $"{title} test notification",
+            "Liquid temperature, fan and pump alarms will appear like this.");
+
+        if (shown)
+            return;
+
+        var dialog = new ContentDialog
+        {
+            Title = "Windows notifications are unavailable",
+            Content = "Windows did not accept the notification. Check Settings → System → Notifications " +
+                      "for ChillControl and try again. Alarm balloons in the notification area still work.",
+            CloseButtonText = "Close",
+            XamlRoot = XamlRoot
+        };
+
+        await dialog.ShowAsync();
+    }
+
     private void StartupToggle_Toggled(object sender, RoutedEventArgs e)
     {
         if (_initializing)
@@ -249,7 +418,19 @@ public sealed partial class SettingsPage : Page
 
         var value = StartupToggle.IsOn;
         Persist(s => s.RunOnStartup = value);
-        StartupService.Apply(value);
+
+        if (!StartupService.Apply(value))
+        {
+            _initializing = true;
+            StartupToggle.IsOn = !value;
+            _initializing = false;
+            Persist(s => s.RunOnStartup = !value);
+            _ = ShowDriverTextAsync("Startup",
+                "ChillControl could not update the logon task. Run the application as administrator " +
+                "and try again.");
+            return;
+        }
+
         ShowSaved();
     }
 

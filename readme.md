@@ -8,7 +8,7 @@
 ![CSharp](https://img.shields.io/badge/Language-C%23-512BD4?style=for-the-badge&logo=csharp&logoColor=white)
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 
-# ChillControl 2.0 (WinUI 3)
+# ChillControl 2.1 (WinUI 3)
 </div>
 
 
@@ -36,7 +36,7 @@ ChillControl communicates using the exact original USBXpress protocol, keeping t
 
 The recommended installation method is the full installer:
 
-**`ChillControl-Setup-2.0.0.exe`**
+**`ChillControl-Setup-2.1.0.exe`**
 
 1. Double-click the installer.
 2. Accept the **UAC** prompt (administrator privileges are required for driver installation).
@@ -57,7 +57,7 @@ The installer handles everything:
 For automated deployment:
 
 ```bat
-ChillControl-Setup-2.0.0.exe /S
+ChillControl-Setup-2.1.0.exe /S
 ```
 
 ### Silent Uninstallation
@@ -72,7 +72,7 @@ ChillControl-Setup-2.0.0.exe /S
 
 If you prefer not to install the application system-wide, use:
 
-`ChillControl-2.0-win-x86.zip`
+`ChillControl-2.1-win-x86.zip`
 
 Alternatively, use the included `dist\` directory.
 
@@ -86,13 +86,15 @@ Driver\Install-Driver.cmd
 
 - **Windows 10 version 1809 (build 17763) or newer**, or Windows 11.
 - **AseUSBCC** USB driver (included in the `Driver\` directory).
+- **PawnIO** signed sensor driver (installed automatically by the installer) for CPU temperature. If it is missing or cannot be loaded, the CPU card and the CPU tray value stay hidden.
+- **Administrator rights.** Reading the CPU thermal sensor requires kernel-level MSR access. ChillControl therefore runs elevated; the optional logon task is registered with the highest run level so Windows does not show a UAC prompt at startup.
 - `SiUSBXp.dll` (included alongside the executable).
 - **x86 application architecture**, required because the original USBXpress DLL is 32-bit.
 - No separate .NET installation is required. The application is self-contained and includes the Windows App SDK runtime.
 
 ## Quick Start
 
-1. Run `ChillControl-Setup-2.0.0.exe` (recommended), or install the driver separately and use the portable version.
+1. Run `ChillControl-Setup-2.1.0.exe` (recommended), or install the driver separately and use the portable version.
 2. Connect your liquid cooler to a USB port.
 3. Launch **ChillControl** from the Start Menu, desktop shortcut or directly through `ChillControl.exe`.
 
@@ -250,7 +252,7 @@ The project uses:
 - `SelfContained=true`
 - `PlatformTarget=x86` (required by the original `SiUSBXp.dll`)
 
-The prebuilt Release output is already available in `dist\`. You can copy this directory anywhere and launch `ChillControl.exe` directly.
+The prebuilt Release output is already available in `dist\`. You can copy this directory anywhere and launch `ChillControl.exe` directly. The portable build still needs the signed PawnIO driver for CPU temperature; `dist\PawnIO_setup.exe` installs it (`PawnIO_setup.exe -install -silent` from an elevated prompt). Without PawnIO, the cooler works normally and the CPU card/tray value stay hidden.
 
 ### Building the Installer
 
@@ -265,7 +267,7 @@ makensis /V3 installer\ChillControl.nsi
 The resulting installer will be:
 
 ```text
-ChillControl-Setup-2.0.0.exe
+ChillControl-Setup-2.1.0.exe
 ```
 
 The NSIS script installs the application into:
@@ -276,7 +278,7 @@ It also executes:
 
 `Driver\ChillControlDriver.ps1 -Action Install`
 
-and generates the application uninstaller.
+installs PawnIO silently when it is not already present, and generates the application uninstaller. PawnIO is shared with other monitoring tools and is deliberately left installed on uninstall.
 
 
 ## Original Decompiled Source Reference
@@ -343,7 +345,7 @@ Liquid temperature, fan RPM and pump RPM readings were successfully verified usi
 
 ## Known Limitations
 
-- **Unsigned installer:** `ChillControl-Setup-2.0.0.exe` does not have a commercial code-signing certificate, so Windows SmartScreen may display a warning. The included driver is signed.
+- **Unsigned installer:** `ChillControl-Setup-2.1.0.exe` does not have a commercial code-signing certificate, so Windows SmartScreen may display a warning. The included driver is signed.
 - **Legacy driver (2011):** The original cross-signed driver may be blocked by strict Memory Integrity (HVCI) configurations or other security policies. Do not disable security protections to force installation.
 - **x86 architecture:** The application must run as a 32-bit process to load the original `SiUSBXp.dll`.
 - **Non-persistent graph history:** Graph history is stored in memory and is lost when the application closes. CSV logs remain persistent.

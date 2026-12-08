@@ -1,10 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "ahfVddjI1Yo=",
+  "dgSpecHash": "lSHz9wlQ4v4=",
   "success": true,
-  "projectFilePath": "C:\\Users\\Andreiixe\\Desktop\\AntecChillControl\\src\\ChillControl\\ChillControl.csproj",
+  "projectFilePath": "C:\\Users\\Andreiixe\\Documents\\GitHub\\ChillControl\\src\\ChillControl\\ChillControl.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Andreiixe\\AppData\\Local\\Temp\\opencode\\nuget\\microsoft.web.webview2\\1.0.3179.45\\microsoft.web.webview2.1.0.3179.45.nupkg.sha512",
+    "C:\\Users\\Andreiixe\\AppData\\Local\\Temp\\opencode\\nuget\\microsoft.win32.systemevents\\8.0.0\\microsoft.win32.systemevents.8.0.0.nupkg.sha512",
     "C:\\Users\\Andreiixe\\AppData\\Local\\Temp\\opencode\\nuget\\microsoft.windows.sdk.buildtools\\10.0.26100.9169\\microsoft.windows.sdk.buildtools.10.0.26100.9169.nupkg.sha512",
     "C:\\Users\\Andreiixe\\AppData\\Local\\Temp\\opencode\\nuget\\microsoft.windows.sdk.buildtools.msix\\1.7.20250829.1\\microsoft.windows.sdk.buildtools.msix.1.7.20250829.1.nupkg.sha512",
     "C:\\Users\\Andreiixe\\AppData\\Local\\Temp\\opencode\\nuget\\microsoft.windowsappsdk\\1.8.260921001\\microsoft.windowsappsdk.1.8.260921001.nupkg.sha512",
@@ -18,6 +19,7 @@
     "C:\\Users\\Andreiixe\\AppData\\Local\\Temp\\opencode\\nuget\\microsoft.windowsappsdk.widgets\\1.8.251231004\\microsoft.windowsappsdk.widgets.1.8.251231004.nupkg.sha512",
     "C:\\Users\\Andreiixe\\AppData\\Local\\Temp\\opencode\\nuget\\microsoft.windowsappsdk.winui\\1.8.260803003\\microsoft.windowsappsdk.winui.1.8.260803003.nupkg.sha512",
     "C:\\Users\\Andreiixe\\AppData\\Local\\Temp\\opencode\\nuget\\system.codedom\\8.0.0\\system.codedom.8.0.0.nupkg.sha512",
+    "C:\\Users\\Andreiixe\\AppData\\Local\\Temp\\opencode\\nuget\\system.drawing.common\\8.0.0\\system.drawing.common.8.0.0.nupkg.sha512",
     "C:\\Users\\Andreiixe\\AppData\\Local\\Temp\\opencode\\nuget\\system.management\\8.0.0\\system.management.8.0.0.nupkg.sha512",
     "C:\\Users\\Andreiixe\\AppData\\Local\\Temp\\opencode\\nuget\\system.numerics.tensors\\9.0.0\\system.numerics.tensors.9.0.0.nupkg.sha512",
     "C:\\Users\\Andreiixe\\AppData\\Local\\Temp\\opencode\\nuget\\microsoft.netcore.app.runtime.win-x86\\8.0.34\\microsoft.netcore.app.runtime.win-x86.8.0.34.nupkg.sha512",

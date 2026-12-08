@@ -11,6 +11,7 @@
 
             <!-- Fixed metric colours: readable in both light and dark themes. -->
             <SolidColorBrush x:Key="MetricTempBrush" Color="#38BDF8" />
+            <SolidColorBrush x:Key="MetricCpuBrush" Color="#FB923C" />
             <SolidColorBrush x:Key="MetricFanBrush" Color="#60A5FA" />
             <SolidColorBrush x:Key="MetricPumpBrush" Color="#34D399" />
             <SolidColorBrush x:Key="MetricNoiseBrush" Color="#A78BFA" />

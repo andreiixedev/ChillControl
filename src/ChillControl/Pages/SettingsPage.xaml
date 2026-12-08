@@ -48,6 +48,56 @@
                         x:Name="FahrenheitToggle"
                         Header="Use Fahrenheit"
                         Toggled="FahrenheitToggle_Toggled" />
+
+                    <Grid ColumnSpacing="16" Padding="0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="240" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Style="{StaticResource SettingLabelStyle}" Text="Tray icon temperature" />
+                            <TextBlock Style="{StaticResource SettingDescriptionStyle}"
+                                       Text="Draws the selected temperature on the notification-area icon. Colors follow the warning and critical thresholds." />
+                            <TextBlock x:Name="CpuSensorStatusText"
+                                       Style="{StaticResource CaptionStyle}"
+                                       Text="" />
+                        </StackPanel>
+                        <ComboBox
+                            x:Name="TrayTempCombo"
+                            Grid.Column="1"
+                            SelectionChanged="TrayTempCombo_SelectionChanged">
+                            <ComboBoxItem Content="CPU temperature" Tag="Cpu" />
+                            <ComboBoxItem Content="Cooler liquid" Tag="Liquid" />
+                            <ComboBoxItem Content="Alternate CPU / liquid" Tag="Alternate" />
+                            <ComboBoxItem Content="Application icon" Tag="Off" />
+                        </ComboBox>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="4">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Notifications" />
+
+                    <ToggleSwitch
+                        x:Name="NotificationsToggle"
+                        Header="Show temperature, fan and pump alarms in Windows"
+                        Toggled="NotificationsToggle_Toggled" />
+
+                    <TextBox
+                        x:Name="NotificationTitleBox"
+                        Header="Notification title"
+                        PlaceholderText="ChillControl"
+                        MaxLength="60"
+                        LostFocus="NotificationTitleBox_LostFocus" />
+
+                    <Button
+                        Content="Send test notification"
+                        HorizontalAlignment="Left"
+                        Click="TestNotification_Click" />
+
+                    <TextBlock Style="{StaticResource CaptionStyle}"
+                               Text="Alarms appear in Action Center with the title above. If Windows blocks notifications, a balloon is shown in the notification area instead. CPU temperature is read natively from the processor's thermal sensor through the signed PawnIO driver; no other application needs to run." />
                 </StackPanel>
             </Border>
 
@@ -145,6 +195,31 @@
 
                     <TextBlock Style="{StaticResource CaptionStyle}"
                                Text="Uses the signed USBXpress package from the Driver folder. Installing or removing it requires administrator rights." />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="CPU sensor driver (PawnIO)" />
+
+                    <TextBlock x:Name="PawnIoStatusText"
+                               Style="{StaticResource SettingDescriptionStyle}"
+                               Text="" />
+
+                    <ProgressBar x:Name="PawnIoProgress"
+                                 IsIndeterminate="True"
+                                 Visibility="Collapsed" />
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button x:Name="InstallPawnIoButton"
+                                Content="Download and install driver"
+                                Click="InstallPawnIo_Click" />
+                        <Button Content="Check sensor status" Click="CheckPawnIo_Click" />
+                        <HyperlinkButton Content="pawnio.eu" NavigateUri="https://pawnio.eu/" />
+                    </StackPanel>
+
+                    <TextBlock Style="{StaticResource CaptionStyle}"
+                               Text="Reads the CPU thermal sensor through the signed PawnIO kernel driver. The setup is downloaded from the official PawnIO release and verified before it is installed; no other monitoring application is used. The uninstaller leaves PawnIO in place because other tools may share it." />
                 </StackPanel>
             </Border>
 

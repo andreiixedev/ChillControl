@@ -226,7 +226,7 @@ namespace AntecChillControl.ChillControl_XamlTypeInfo
         
         private void InitTypeTables()
         {
-            _typeNameTable = new string[64];
+            _typeNameTable = new string[67];
             _typeNameTable[0] = "Microsoft.UI.Xaml.Controls.XamlControlsResources";
             _typeNameTable[1] = "Microsoft.UI.Xaml.ResourceDictionary";
             _typeNameTable[2] = "Object";
@@ -284,15 +284,18 @@ namespace AntecChillControl.ChillControl_XamlTypeInfo
             _typeNameTable[54] = "AntecChillControl.Pages.FirmwarePage";
             _typeNameTable[55] = "AntecChillControl.Pages.GraphsPage";
             _typeNameTable[56] = "AntecChillControl.Pages.LightingPage";
-            _typeNameTable[57] = "AntecChillControl.Pages.SettingsPage";
-            _typeNameTable[58] = "Microsoft.UI.Xaml.Controls.ProgressRing";
-            _typeNameTable[59] = "Microsoft.UI.Xaml.Controls.ProgressRingTemplateSettings";
-            _typeNameTable[60] = "AntecChillControl.Pages.SystemInfoPage";
-            _typeNameTable[61] = "AntecChillControl.Pages.TemperaturePage";
-            _typeNameTable[62] = "Microsoft.UI.Xaml.Controls.TreeViewNode";
-            _typeNameTable[63] = "System.Collections.Generic.IList`1<Microsoft.UI.Xaml.Controls.TreeViewNode>";
+            _typeNameTable[57] = "Microsoft.UI.Xaml.Controls.ProgressBar";
+            _typeNameTable[58] = "Microsoft.UI.Xaml.Controls.Primitives.RangeBase";
+            _typeNameTable[59] = "Microsoft.UI.Xaml.Controls.ProgressBarTemplateSettings";
+            _typeNameTable[60] = "AntecChillControl.Pages.SettingsPage";
+            _typeNameTable[61] = "Microsoft.UI.Xaml.Controls.ProgressRing";
+            _typeNameTable[62] = "Microsoft.UI.Xaml.Controls.ProgressRingTemplateSettings";
+            _typeNameTable[63] = "AntecChillControl.Pages.SystemInfoPage";
+            _typeNameTable[64] = "AntecChillControl.Pages.TemperaturePage";
+            _typeNameTable[65] = "Microsoft.UI.Xaml.Controls.TreeViewNode";
+            _typeNameTable[66] = "System.Collections.Generic.IList`1<Microsoft.UI.Xaml.Controls.TreeViewNode>";
 
-            _typeTable = new global::System.Type[64];
+            _typeTable = new global::System.Type[67];
             _typeTable[0] = typeof(global::Microsoft.UI.Xaml.Controls.XamlControlsResources);
             _typeTable[1] = typeof(global::Microsoft.UI.Xaml.ResourceDictionary);
             _typeTable[2] = typeof(global::System.Object);
@@ -350,13 +353,16 @@ namespace AntecChillControl.ChillControl_XamlTypeInfo
             _typeTable[54] = typeof(global::AntecChillControl.Pages.FirmwarePage);
             _typeTable[55] = typeof(global::AntecChillControl.Pages.GraphsPage);
             _typeTable[56] = typeof(global::AntecChillControl.Pages.LightingPage);
-            _typeTable[57] = typeof(global::AntecChillControl.Pages.SettingsPage);
-            _typeTable[58] = typeof(global::Microsoft.UI.Xaml.Controls.ProgressRing);
-            _typeTable[59] = typeof(global::Microsoft.UI.Xaml.Controls.ProgressRingTemplateSettings);
-            _typeTable[60] = typeof(global::AntecChillControl.Pages.SystemInfoPage);
-            _typeTable[61] = typeof(global::AntecChillControl.Pages.TemperaturePage);
-            _typeTable[62] = typeof(global::Microsoft.UI.Xaml.Controls.TreeViewNode);
-            _typeTable[63] = typeof(global::System.Collections.Generic.IList<global::Microsoft.UI.Xaml.Controls.TreeViewNode>);
+            _typeTable[57] = typeof(global::Microsoft.UI.Xaml.Controls.ProgressBar);
+            _typeTable[58] = typeof(global::Microsoft.UI.Xaml.Controls.Primitives.RangeBase);
+            _typeTable[59] = typeof(global::Microsoft.UI.Xaml.Controls.ProgressBarTemplateSettings);
+            _typeTable[60] = typeof(global::AntecChillControl.Pages.SettingsPage);
+            _typeTable[61] = typeof(global::Microsoft.UI.Xaml.Controls.ProgressRing);
+            _typeTable[62] = typeof(global::Microsoft.UI.Xaml.Controls.ProgressRingTemplateSettings);
+            _typeTable[63] = typeof(global::AntecChillControl.Pages.SystemInfoPage);
+            _typeTable[64] = typeof(global::AntecChillControl.Pages.TemperaturePage);
+            _typeTable[65] = typeof(global::Microsoft.UI.Xaml.Controls.TreeViewNode);
+            _typeTable[66] = typeof(global::System.Collections.Generic.IList<global::Microsoft.UI.Xaml.Controls.TreeViewNode>);
         }
 
         private int LookupTypeIndexByName(string typeName)
@@ -409,11 +415,12 @@ namespace AntecChillControl.ChillControl_XamlTypeInfo
         private object Activate_54_FirmwarePage() { return new global::AntecChillControl.Pages.FirmwarePage(); }
         private object Activate_55_GraphsPage() { return new global::AntecChillControl.Pages.GraphsPage(); }
         private object Activate_56_LightingPage() { return new global::AntecChillControl.Pages.LightingPage(); }
-        private object Activate_57_SettingsPage() { return new global::AntecChillControl.Pages.SettingsPage(); }
-        private object Activate_58_ProgressRing() { return new global::Microsoft.UI.Xaml.Controls.ProgressRing(); }
-        private object Activate_60_SystemInfoPage() { return new global::AntecChillControl.Pages.SystemInfoPage(); }
-        private object Activate_61_TemperaturePage() { return new global::AntecChillControl.Pages.TemperaturePage(); }
-        private object Activate_62_TreeViewNode() { return new global::Microsoft.UI.Xaml.Controls.TreeViewNode(); }
+        private object Activate_57_ProgressBar() { return new global::Microsoft.UI.Xaml.Controls.ProgressBar(); }
+        private object Activate_60_SettingsPage() { return new global::AntecChillControl.Pages.SettingsPage(); }
+        private object Activate_61_ProgressRing() { return new global::Microsoft.UI.Xaml.Controls.ProgressRing(); }
+        private object Activate_63_SystemInfoPage() { return new global::AntecChillControl.Pages.SystemInfoPage(); }
+        private object Activate_64_TemperaturePage() { return new global::AntecChillControl.Pages.TemperaturePage(); }
+        private object Activate_65_TreeViewNode() { return new global::Microsoft.UI.Xaml.Controls.TreeViewNode(); }
         private void StaticInitializer_0_XamlControlsResources() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.XamlControlsResources).TypeHandle);
         private void StaticInitializer_4_GaugeControl() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::AntecChillControl.Controls.GaugeControl).TypeHandle);
         private void StaticInitializer_9_LineChartControl() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::AntecChillControl.Controls.LineChartControl).TypeHandle);
@@ -446,13 +453,15 @@ namespace AntecChillControl.ChillControl_XamlTypeInfo
         private void StaticInitializer_54_FirmwarePage() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::AntecChillControl.Pages.FirmwarePage).TypeHandle);
         private void StaticInitializer_55_GraphsPage() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::AntecChillControl.Pages.GraphsPage).TypeHandle);
         private void StaticInitializer_56_LightingPage() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::AntecChillControl.Pages.LightingPage).TypeHandle);
-        private void StaticInitializer_57_SettingsPage() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::AntecChillControl.Pages.SettingsPage).TypeHandle);
-        private void StaticInitializer_58_ProgressRing() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.ProgressRing).TypeHandle);
-        private void StaticInitializer_59_ProgressRingTemplateSettings() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.ProgressRingTemplateSettings).TypeHandle);
-        private void StaticInitializer_60_SystemInfoPage() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::AntecChillControl.Pages.SystemInfoPage).TypeHandle);
-        private void StaticInitializer_61_TemperaturePage() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::AntecChillControl.Pages.TemperaturePage).TypeHandle);
-        private void StaticInitializer_62_TreeViewNode() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.TreeViewNode).TypeHandle);
-        private void StaticInitializer_63_IList() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::System.Collections.Generic.IList<global::Microsoft.UI.Xaml.Controls.TreeViewNode>).TypeHandle);
+        private void StaticInitializer_57_ProgressBar() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.ProgressBar).TypeHandle);
+        private void StaticInitializer_59_ProgressBarTemplateSettings() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.ProgressBarTemplateSettings).TypeHandle);
+        private void StaticInitializer_60_SettingsPage() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::AntecChillControl.Pages.SettingsPage).TypeHandle);
+        private void StaticInitializer_61_ProgressRing() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.ProgressRing).TypeHandle);
+        private void StaticInitializer_62_ProgressRingTemplateSettings() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.ProgressRingTemplateSettings).TypeHandle);
+        private void StaticInitializer_63_SystemInfoPage() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::AntecChillControl.Pages.SystemInfoPage).TypeHandle);
+        private void StaticInitializer_64_TemperaturePage() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::AntecChillControl.Pages.TemperaturePage).TypeHandle);
+        private void StaticInitializer_65_TreeViewNode() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::Microsoft.UI.Xaml.Controls.TreeViewNode).TypeHandle);
+        private void StaticInitializer_66_IList() => global::System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(typeof(global::System.Collections.Generic.IList<global::Microsoft.UI.Xaml.Controls.TreeViewNode>).TypeHandle);
         private void MapAdd_0_XamlControlsResources(object instance, object key, object item)
         {
             var collection = (global::System.Collections.Generic.IDictionary<global::System.Object, global::System.Object>)instance;
@@ -466,7 +475,7 @@ namespace AntecChillControl.ChillControl_XamlTypeInfo
             var newItem = (global::System.Object)item;
             collection.Add(newItem);
         }
-        private void VectorAdd_63_IList(object instance, object item)
+        private void VectorAdd_66_IList(object instance, object item)
         {
             var collection = (global::System.Collections.Generic.ICollection<global::Microsoft.UI.Xaml.Controls.TreeViewNode>)instance;
             var newItem = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)item;
@@ -922,18 +931,40 @@ namespace AntecChillControl.ChillControl_XamlTypeInfo
                 xamlType = userType;
                 break;
 
-            case 57:   //  AntecChillControl.Pages.SettingsPage
+            case 57:   //  Microsoft.UI.Xaml.Controls.ProgressBar
+                userType = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Primitives.RangeBase"));
+                userType.Activator = Activate_57_ProgressBar;
+                userType.StaticInitializer = StaticInitializer_57_ProgressBar;
+                userType.AddMemberName("IsIndeterminate");
+                userType.AddMemberName("ShowError");
+                userType.AddMemberName("ShowPaused");
+                userType.AddMemberName("TemplateSettings");
+                xamlType = userType;
+                break;
+
+            case 58:   //  Microsoft.UI.Xaml.Controls.Primitives.RangeBase
+                xamlType = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlSystemBaseType(typeName, type);
+                break;
+
+            case 59:   //  Microsoft.UI.Xaml.Controls.ProgressBarTemplateSettings
+                userType = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.DependencyObject"));
+                userType.StaticInitializer = StaticInitializer_59_ProgressBarTemplateSettings;
+                userType.SetIsReturnTypeStub();
+                xamlType = userType;
+                break;
+
+            case 60:   //  AntecChillControl.Pages.SettingsPage
                 userType = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
-                userType.Activator = Activate_57_SettingsPage;
-                userType.StaticInitializer = StaticInitializer_57_SettingsPage;
+                userType.Activator = Activate_60_SettingsPage;
+                userType.StaticInitializer = StaticInitializer_60_SettingsPage;
                 userType.SetIsLocalType();
                 xamlType = userType;
                 break;
 
-            case 58:   //  Microsoft.UI.Xaml.Controls.ProgressRing
+            case 61:   //  Microsoft.UI.Xaml.Controls.ProgressRing
                 userType = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Control"));
-                userType.Activator = Activate_58_ProgressRing;
-                userType.StaticInitializer = StaticInitializer_58_ProgressRing;
+                userType.Activator = Activate_61_ProgressRing;
+                userType.StaticInitializer = StaticInitializer_61_ProgressRing;
                 userType.AddMemberName("IsActive");
                 userType.AddMemberName("IsIndeterminate");
                 userType.AddMemberName("Maximum");
@@ -943,33 +974,33 @@ namespace AntecChillControl.ChillControl_XamlTypeInfo
                 xamlType = userType;
                 break;
 
-            case 59:   //  Microsoft.UI.Xaml.Controls.ProgressRingTemplateSettings
+            case 62:   //  Microsoft.UI.Xaml.Controls.ProgressRingTemplateSettings
                 userType = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.DependencyObject"));
-                userType.StaticInitializer = StaticInitializer_59_ProgressRingTemplateSettings;
+                userType.StaticInitializer = StaticInitializer_62_ProgressRingTemplateSettings;
                 userType.SetIsReturnTypeStub();
                 xamlType = userType;
                 break;
 
-            case 60:   //  AntecChillControl.Pages.SystemInfoPage
+            case 63:   //  AntecChillControl.Pages.SystemInfoPage
                 userType = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
-                userType.Activator = Activate_60_SystemInfoPage;
-                userType.StaticInitializer = StaticInitializer_60_SystemInfoPage;
+                userType.Activator = Activate_63_SystemInfoPage;
+                userType.StaticInitializer = StaticInitializer_63_SystemInfoPage;
                 userType.SetIsLocalType();
                 xamlType = userType;
                 break;
 
-            case 61:   //  AntecChillControl.Pages.TemperaturePage
+            case 64:   //  AntecChillControl.Pages.TemperaturePage
                 userType = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.Controls.Page"));
-                userType.Activator = Activate_61_TemperaturePage;
-                userType.StaticInitializer = StaticInitializer_61_TemperaturePage;
+                userType.Activator = Activate_64_TemperaturePage;
+                userType.StaticInitializer = StaticInitializer_64_TemperaturePage;
                 userType.SetIsLocalType();
                 xamlType = userType;
                 break;
 
-            case 62:   //  Microsoft.UI.Xaml.Controls.TreeViewNode
+            case 65:   //  Microsoft.UI.Xaml.Controls.TreeViewNode
                 userType = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType(this, typeName, type, GetXamlTypeByName("Microsoft.UI.Xaml.DependencyObject"));
-                userType.Activator = Activate_62_TreeViewNode;
-                userType.StaticInitializer = StaticInitializer_62_TreeViewNode;
+                userType.Activator = Activate_65_TreeViewNode;
+                userType.StaticInitializer = StaticInitializer_65_TreeViewNode;
                 userType.AddMemberName("Children");
                 userType.AddMemberName("Content");
                 userType.AddMemberName("Depth");
@@ -981,10 +1012,10 @@ namespace AntecChillControl.ChillControl_XamlTypeInfo
                 xamlType = userType;
                 break;
 
-            case 63:   //  System.Collections.Generic.IList`1<Microsoft.UI.Xaml.Controls.TreeViewNode>
+            case 66:   //  System.Collections.Generic.IList`1<Microsoft.UI.Xaml.Controls.TreeViewNode>
                 userType = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType(this, typeName, type, null);
-                userType.StaticInitializer = StaticInitializer_63_IList;
-                userType.CollectionAdd = VectorAdd_63_IList;
+                userType.StaticInitializer = StaticInitializer_66_IList;
+                userType.CollectionAdd = VectorAdd_66_IList;
                 userType.SetIsReturnTypeStub();
                 xamlType = userType;
                 break;
@@ -1912,107 +1943,142 @@ namespace AntecChillControl.ChillControl_XamlTypeInfo
             var that = (global::Microsoft.UI.Xaml.Controls.InfoBar)instance;
             return that.TemplateSettings;
         }
-        private object get_91_ProgressRing_IsActive(object instance)
+        private object get_91_ProgressBar_IsIndeterminate(object instance)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ProgressBar)instance;
+            return that.IsIndeterminate;
+        }
+        private void set_91_ProgressBar_IsIndeterminate(object instance, object Value)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ProgressBar)instance;
+            that.IsIndeterminate = (global::System.Boolean)Value;
+        }
+        private object get_92_ProgressBar_ShowError(object instance)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ProgressBar)instance;
+            return that.ShowError;
+        }
+        private void set_92_ProgressBar_ShowError(object instance, object Value)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ProgressBar)instance;
+            that.ShowError = (global::System.Boolean)Value;
+        }
+        private object get_93_ProgressBar_ShowPaused(object instance)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ProgressBar)instance;
+            return that.ShowPaused;
+        }
+        private void set_93_ProgressBar_ShowPaused(object instance, object Value)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ProgressBar)instance;
+            that.ShowPaused = (global::System.Boolean)Value;
+        }
+        private object get_94_ProgressBar_TemplateSettings(object instance)
+        {
+            var that = (global::Microsoft.UI.Xaml.Controls.ProgressBar)instance;
+            return that.TemplateSettings;
+        }
+        private object get_95_ProgressRing_IsActive(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
             return that.IsActive;
         }
-        private void set_91_ProgressRing_IsActive(object instance, object Value)
+        private void set_95_ProgressRing_IsActive(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
             that.IsActive = (global::System.Boolean)Value;
         }
-        private object get_92_ProgressRing_IsIndeterminate(object instance)
+        private object get_96_ProgressRing_IsIndeterminate(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
             return that.IsIndeterminate;
         }
-        private void set_92_ProgressRing_IsIndeterminate(object instance, object Value)
+        private void set_96_ProgressRing_IsIndeterminate(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
             that.IsIndeterminate = (global::System.Boolean)Value;
         }
-        private object get_93_ProgressRing_Maximum(object instance)
+        private object get_97_ProgressRing_Maximum(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
             return that.Maximum;
         }
-        private void set_93_ProgressRing_Maximum(object instance, object Value)
+        private void set_97_ProgressRing_Maximum(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
             that.Maximum = (global::System.Double)Value;
         }
-        private object get_94_ProgressRing_Minimum(object instance)
+        private object get_98_ProgressRing_Minimum(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
             return that.Minimum;
         }
-        private void set_94_ProgressRing_Minimum(object instance, object Value)
+        private void set_98_ProgressRing_Minimum(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
             that.Minimum = (global::System.Double)Value;
         }
-        private object get_95_ProgressRing_TemplateSettings(object instance)
+        private object get_99_ProgressRing_TemplateSettings(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
             return that.TemplateSettings;
         }
-        private object get_96_ProgressRing_Value(object instance)
+        private object get_100_ProgressRing_Value(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
             return that.Value;
         }
-        private void set_96_ProgressRing_Value(object instance, object Value)
+        private void set_100_ProgressRing_Value(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.ProgressRing)instance;
             that.Value = (global::System.Double)Value;
         }
-        private object get_97_TreeViewNode_Children(object instance)
+        private object get_101_TreeViewNode_Children(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.Children;
         }
-        private object get_98_TreeViewNode_Content(object instance)
+        private object get_102_TreeViewNode_Content(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.Content;
         }
-        private void set_98_TreeViewNode_Content(object instance, object Value)
+        private void set_102_TreeViewNode_Content(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             that.Content = (global::System.Object)Value;
         }
-        private object get_99_TreeViewNode_Depth(object instance)
+        private object get_103_TreeViewNode_Depth(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.Depth;
         }
-        private object get_100_TreeViewNode_HasChildren(object instance)
+        private object get_104_TreeViewNode_HasChildren(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.HasChildren;
         }
-        private object get_101_TreeViewNode_HasUnrealizedChildren(object instance)
+        private object get_105_TreeViewNode_HasUnrealizedChildren(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.HasUnrealizedChildren;
         }
-        private void set_101_TreeViewNode_HasUnrealizedChildren(object instance, object Value)
+        private void set_105_TreeViewNode_HasUnrealizedChildren(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             that.HasUnrealizedChildren = (global::System.Boolean)Value;
         }
-        private object get_102_TreeViewNode_IsExpanded(object instance)
+        private object get_106_TreeViewNode_IsExpanded(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.IsExpanded;
         }
-        private void set_102_TreeViewNode_IsExpanded(object instance, object Value)
+        private void set_106_TreeViewNode_IsExpanded(object instance, object Value)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             that.IsExpanded = (global::System.Boolean)Value;
         }
-        private object get_103_TreeViewNode_Parent(object instance)
+        private object get_107_TreeViewNode_Parent(object instance)
         {
             var that = (global::Microsoft.UI.Xaml.Controls.TreeViewNode)instance;
             return that.Parent;
@@ -2660,91 +2726,118 @@ namespace AntecChillControl.ChillControl_XamlTypeInfo
                 xamlMember.Getter = get_90_InfoBar_TemplateSettings;
                 xamlMember.SetIsReadOnly();
                 break;
+            case "Microsoft.UI.Xaml.Controls.ProgressBar.IsIndeterminate":
+                userType = (global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ProgressBar");
+                xamlMember = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlMember(this, "IsIndeterminate", "Boolean");
+                xamlMember.SetIsDependencyProperty();
+                xamlMember.Getter = get_91_ProgressBar_IsIndeterminate;
+                xamlMember.Setter = set_91_ProgressBar_IsIndeterminate;
+                break;
+            case "Microsoft.UI.Xaml.Controls.ProgressBar.ShowError":
+                userType = (global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ProgressBar");
+                xamlMember = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlMember(this, "ShowError", "Boolean");
+                xamlMember.SetIsDependencyProperty();
+                xamlMember.Getter = get_92_ProgressBar_ShowError;
+                xamlMember.Setter = set_92_ProgressBar_ShowError;
+                break;
+            case "Microsoft.UI.Xaml.Controls.ProgressBar.ShowPaused":
+                userType = (global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ProgressBar");
+                xamlMember = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlMember(this, "ShowPaused", "Boolean");
+                xamlMember.SetIsDependencyProperty();
+                xamlMember.Getter = get_93_ProgressBar_ShowPaused;
+                xamlMember.Setter = set_93_ProgressBar_ShowPaused;
+                break;
+            case "Microsoft.UI.Xaml.Controls.ProgressBar.TemplateSettings":
+                userType = (global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ProgressBar");
+                xamlMember = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlMember(this, "TemplateSettings", "Microsoft.UI.Xaml.Controls.ProgressBarTemplateSettings");
+                xamlMember.Getter = get_94_ProgressBar_TemplateSettings;
+                xamlMember.SetIsReadOnly();
+                break;
             case "Microsoft.UI.Xaml.Controls.ProgressRing.IsActive":
                 userType = (global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ProgressRing");
                 xamlMember = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlMember(this, "IsActive", "Boolean");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_91_ProgressRing_IsActive;
-                xamlMember.Setter = set_91_ProgressRing_IsActive;
+                xamlMember.Getter = get_95_ProgressRing_IsActive;
+                xamlMember.Setter = set_95_ProgressRing_IsActive;
                 break;
             case "Microsoft.UI.Xaml.Controls.ProgressRing.IsIndeterminate":
                 userType = (global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ProgressRing");
                 xamlMember = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlMember(this, "IsIndeterminate", "Boolean");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_92_ProgressRing_IsIndeterminate;
-                xamlMember.Setter = set_92_ProgressRing_IsIndeterminate;
+                xamlMember.Getter = get_96_ProgressRing_IsIndeterminate;
+                xamlMember.Setter = set_96_ProgressRing_IsIndeterminate;
                 break;
             case "Microsoft.UI.Xaml.Controls.ProgressRing.Maximum":
                 userType = (global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ProgressRing");
                 xamlMember = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlMember(this, "Maximum", "Double");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_93_ProgressRing_Maximum;
-                xamlMember.Setter = set_93_ProgressRing_Maximum;
+                xamlMember.Getter = get_97_ProgressRing_Maximum;
+                xamlMember.Setter = set_97_ProgressRing_Maximum;
                 break;
             case "Microsoft.UI.Xaml.Controls.ProgressRing.Minimum":
                 userType = (global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ProgressRing");
                 xamlMember = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlMember(this, "Minimum", "Double");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_94_ProgressRing_Minimum;
-                xamlMember.Setter = set_94_ProgressRing_Minimum;
+                xamlMember.Getter = get_98_ProgressRing_Minimum;
+                xamlMember.Setter = set_98_ProgressRing_Minimum;
                 break;
             case "Microsoft.UI.Xaml.Controls.ProgressRing.TemplateSettings":
                 userType = (global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ProgressRing");
                 xamlMember = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlMember(this, "TemplateSettings", "Microsoft.UI.Xaml.Controls.ProgressRingTemplateSettings");
-                xamlMember.Getter = get_95_ProgressRing_TemplateSettings;
+                xamlMember.Getter = get_99_ProgressRing_TemplateSettings;
                 xamlMember.SetIsReadOnly();
                 break;
             case "Microsoft.UI.Xaml.Controls.ProgressRing.Value":
                 userType = (global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.ProgressRing");
                 xamlMember = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlMember(this, "Value", "Double");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_96_ProgressRing_Value;
-                xamlMember.Setter = set_96_ProgressRing_Value;
+                xamlMember.Getter = get_100_ProgressRing_Value;
+                xamlMember.Setter = set_100_ProgressRing_Value;
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.Children":
                 userType = (global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlMember(this, "Children", "System.Collections.Generic.IList`1<Microsoft.UI.Xaml.Controls.TreeViewNode>");
-                xamlMember.Getter = get_97_TreeViewNode_Children;
+                xamlMember.Getter = get_101_TreeViewNode_Children;
                 xamlMember.SetIsReadOnly();
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.Content":
                 userType = (global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlMember(this, "Content", "Object");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_98_TreeViewNode_Content;
-                xamlMember.Setter = set_98_TreeViewNode_Content;
+                xamlMember.Getter = get_102_TreeViewNode_Content;
+                xamlMember.Setter = set_102_TreeViewNode_Content;
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.Depth":
                 userType = (global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlMember(this, "Depth", "Int32");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_99_TreeViewNode_Depth;
+                xamlMember.Getter = get_103_TreeViewNode_Depth;
                 xamlMember.SetIsReadOnly();
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.HasChildren":
                 userType = (global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlMember(this, "HasChildren", "Boolean");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_100_TreeViewNode_HasChildren;
+                xamlMember.Getter = get_104_TreeViewNode_HasChildren;
                 xamlMember.SetIsReadOnly();
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.HasUnrealizedChildren":
                 userType = (global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlMember(this, "HasUnrealizedChildren", "Boolean");
-                xamlMember.Getter = get_101_TreeViewNode_HasUnrealizedChildren;
-                xamlMember.Setter = set_101_TreeViewNode_HasUnrealizedChildren;
+                xamlMember.Getter = get_105_TreeViewNode_HasUnrealizedChildren;
+                xamlMember.Setter = set_105_TreeViewNode_HasUnrealizedChildren;
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.IsExpanded":
                 userType = (global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlMember(this, "IsExpanded", "Boolean");
                 xamlMember.SetIsDependencyProperty();
-                xamlMember.Getter = get_102_TreeViewNode_IsExpanded;
-                xamlMember.Setter = set_102_TreeViewNode_IsExpanded;
+                xamlMember.Getter = get_106_TreeViewNode_IsExpanded;
+                xamlMember.Setter = set_106_TreeViewNode_IsExpanded;
                 break;
             case "Microsoft.UI.Xaml.Controls.TreeViewNode.Parent":
                 userType = (global::AntecChillControl.ChillControl_XamlTypeInfo.XamlUserType)GetXamlTypeByName("Microsoft.UI.Xaml.Controls.TreeViewNode");
                 xamlMember = new global::AntecChillControl.ChillControl_XamlTypeInfo.XamlMember(this, "Parent", "Microsoft.UI.Xaml.Controls.TreeViewNode");
-                xamlMember.Getter = get_103_TreeViewNode_Parent;
+                xamlMember.Getter = get_107_TreeViewNode_Parent;
                 xamlMember.SetIsReadOnly();
                 break;
             }

@@ -17,6 +17,8 @@ public partial class App : Application
     public DeviceService Device { get; private set; } = null!;
     public LogService Log { get; private set; } = null!;
     public SystemInfoService SystemInfo { get; private set; } = null!;
+    public CpuTemperatureService CpuTemperature { get; private set; } = null!;
+    public NotificationService Notifications { get; private set; } = null!;
     public MainWindow? MainWindow { get; private set; }
 
     public App()
@@ -52,15 +54,25 @@ public partial class App : Application
             Settings.Save();
         }
 
+        var runOnStartup = Settings.Current.RunOnStartup;
+        _ = Task.Run(() => StartupService.Sync(runOnStartup));
+
         Telemetry = new TelemetryHub();
         Log = new LogService(Settings);
         Device = new DeviceService(Settings, Telemetry, Log);
         SystemInfo = new SystemInfoService();
+        CpuTemperature = new CpuTemperatureService(Settings);
+        Notifications = new NotificationService(Log);
+        Notifications.Initialize();
 
         MainWindow = new MainWindow(minimized);
         MainWindow.Activate();
         ApplyTheme();
 
+        Notifications.Activated += (_, _) =>
+            MainWindow?.DispatcherQueue.TryEnqueue(() => MainWindow?.ShowFromTray());
+
+        CpuTemperature.Start();
         Device.Start();
 
         if (minimized || (Settings.Current.StartMinimized && Settings.Current.MinimizeToTray))

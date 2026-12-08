@@ -72,6 +72,7 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
+                    <ColumnDefinition x:Name="CpuColumn" Width="0" />
                 </Grid.ColumnDefinitions>
 
                 <Border Style="{StaticResource CardBorderStyle}" Padding="12">
@@ -120,6 +121,23 @@
                         AccentBrush="{StaticResource MetricNoiseBrush}"
                         WarningThreshold="46.5"
                         CriticalThreshold="53" />
+                </Border>
+
+                <Border x:Name="CpuCard"
+                        Grid.Column="4"
+                        Style="{StaticResource CardBorderStyle}"
+                        Padding="12"
+                        Visibility="Collapsed">
+                    <controls:GaugeControl
+                        x:Name="CpuGauge"
+                        Title="CPU TEMPERATURE"
+                        Unit="°C"
+                        Minimum="0"
+                        Maximum="100"
+                        ValueFormat="0.0"
+                        AccentBrush="{StaticResource MetricCpuBrush}"
+                        WarningThreshold="75"
+                        CriticalThreshold="90" />
                 </Border>
             </Grid>
 

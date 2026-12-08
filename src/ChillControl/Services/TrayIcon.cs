@@ -1,3 +1,4 @@
+using System.Drawing;
 using System.Runtime.InteropServices;
 using AntecChillControl.Interop;
 
@@ -11,15 +12,20 @@ public sealed class TrayIcon : IDisposable
     private readonly uint _taskbarCreatedMessage;
     private readonly NativeMethods.SUBCLASSPROC _subclassProc;
     private readonly uint _id = 1;
+    private readonly string _iconPath;
     private IntPtr _icon;
     private string _tooltip;
     private bool _added;
+    private bool _temperatureIcon;
+    private string _lastTemperatureText = string.Empty;
+    private Color _lastTemperatureColor = Color.Empty;
     private bool _disposed;
 
     public TrayIcon(IntPtr hwnd, string tooltip, string iconPath)
     {
         _hwnd = hwnd;
         _tooltip = tooltip;
+        _iconPath = iconPath;
         _subclassProc = WndProc;
         _taskbarCreatedMessage = NativeMethods.RegisterWindowMessageW("TaskbarCreated");
         _icon = NativeMethods.LoadImageW(
@@ -47,6 +53,67 @@ public sealed class TrayIcon : IDisposable
 
         var data = CreateData(NativeMethods.NIF_TIP | NativeMethods.NIF_SHOWTIP);
         NativeMethods.Shell_NotifyIconW(NativeMethods.NIM_MODIFY, ref data);
+    }
+
+    /// <summary>Replaces the tray icon with a drawn temperature badge.</summary>
+    public void UpdateTemperatureIcon(string text, Color color)
+    {
+        if (!_added || _disposed)
+            return;
+
+        if (_temperatureIcon && text == _lastTemperatureText && color == _lastTemperatureColor)
+            return;
+
+        var size = NativeMethods.GetSystemMetrics(NativeMethods.SM_CXSMICON);
+        if (size <= 0)
+            size = 16;
+
+        var icon = TemperatureIconFactory.Create(text, size, color);
+        if (icon == IntPtr.Zero)
+            return;
+
+        var data = CreateData(NativeMethods.NIF_ICON | NativeMethods.NIF_TIP | NativeMethods.NIF_SHOWTIP);
+        data.hIcon = icon;
+
+        if (!NativeMethods.Shell_NotifyIconW(NativeMethods.NIM_MODIFY, ref data))
+        {
+            NativeMethods.DestroyIcon(icon);
+            return;
+        }
+
+        DestroyCurrentIcon();
+        _icon = icon;
+        _temperatureIcon = true;
+        _lastTemperatureText = text;
+        _lastTemperatureColor = color;
+    }
+
+    /// <summary>Restores the normal application icon in the notification area.</summary>
+    public void ClearTemperatureIcon()
+    {
+        if (!_temperatureIcon || !_added || _disposed)
+            return;
+
+        var icon = NativeMethods.LoadImageW(
+            IntPtr.Zero, _iconPath, NativeMethods.IMAGE_ICON, 0, 0,
+            NativeMethods.LR_LOADFROMFILE | NativeMethods.LR_DEFAULTSIZE);
+        if (icon == IntPtr.Zero)
+            return;
+
+        var data = CreateData(NativeMethods.NIF_ICON | NativeMethods.NIF_TIP | NativeMethods.NIF_SHOWTIP);
+        data.hIcon = icon;
+
+        if (!NativeMethods.Shell_NotifyIconW(NativeMethods.NIM_MODIFY, ref data))
+        {
+            NativeMethods.DestroyIcon(icon);
+            return;
+        }
+
+        DestroyCurrentIcon();
+        _icon = icon;
+        _temperatureIcon = false;
+        _lastTemperatureText = string.Empty;
+        _lastTemperatureColor = Color.Empty;
     }
 
     public void ShowBalloon(string title, string text, bool warning = false)
@@ -175,6 +242,15 @@ public sealed class TrayIcon : IDisposable
     private static string Truncate(string value, int max)
         => value.Length <= max ? value : value[..max];
 
+    private void DestroyCurrentIcon()
+    {
+        if (_icon == IntPtr.Zero)
+            return;
+
+        NativeMethods.DestroyIcon(_icon);
+        _icon = IntPtr.Zero;
+    }
+
     public void Dispose()
     {
         if (_disposed)
@@ -190,11 +266,6 @@ public sealed class TrayIcon : IDisposable
         }
 
         NativeMethods.RemoveWindowSubclass(_hwnd, _subclassProc, (UIntPtr)1);
-
-        if (_icon != IntPtr.Zero)
-        {
-            NativeMethods.DestroyIcon(_icon);
-            _icon = IntPtr.Zero;
-        }
+        DestroyCurrentIcon();
     }
 }

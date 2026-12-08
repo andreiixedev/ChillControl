@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Andreiixe\\Desktop\\AntecChillControl\\src\\ChillControl\\ChillControl.csproj": {}
+    "C:\\Users\\Andreiixe\\Documents\\GitHub\\ChillControl\\src\\ChillControl\\ChillControl.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Andreiixe\\Desktop\\AntecChillControl\\src\\ChillControl\\ChillControl.csproj": {
-      "version": "2.0.0",
+    "C:\\Users\\Andreiixe\\Documents\\GitHub\\ChillControl\\src\\ChillControl\\ChillControl.csproj": {
+      "version": "2.1.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Andreiixe\\Desktop\\AntecChillControl\\src\\ChillControl\\ChillControl.csproj",
+        "projectUniqueName": "C:\\Users\\Andreiixe\\Documents\\GitHub\\ChillControl\\src\\ChillControl\\ChillControl.csproj",
         "projectName": "ChillControl",
-        "projectPath": "C:\\Users\\Andreiixe\\Desktop\\AntecChillControl\\src\\ChillControl\\ChillControl.csproj",
+        "projectPath": "C:\\Users\\Andreiixe\\Documents\\GitHub\\ChillControl\\src\\ChillControl\\ChillControl.csproj",
         "packagesPath": "C:\\Users\\Andreiixe\\AppData\\Local\\Temp\\opencode\\nuget",
-        "outputPath": "C:\\Users\\Andreiixe\\Desktop\\AntecChillControl\\src\\ChillControl\\obj\\",
+        "outputPath": "C:\\Users\\Andreiixe\\Documents\\GitHub\\ChillControl\\src\\ChillControl\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Andreiixe\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -50,6 +50,10 @@
             "Microsoft.WindowsAppSDK": {
               "target": "Package",
               "version": "[1.8.260921001, )"
+            },
+            "System.Drawing.Common": {
+              "target": "Package",
+              "version": "[8.0.0, )"
             },
             "System.Management": {
               "target": "Package",
@@ -93,7 +97,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Users\\Andreiixe\\AppData\\Local\\Temp\\opencode\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.428/PortableRuntimeIdentifierGraph.json"
         }
       },
       "runtimes": {

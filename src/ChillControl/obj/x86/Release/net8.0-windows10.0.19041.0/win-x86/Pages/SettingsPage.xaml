@@ -34,7 +34,7 @@
                             <TextBlock Style="{StaticResource SettingDescriptionStyle}"
                                        Text="Follow Windows or force a light or dark interface." />
                         </StackPanel>
-                        <ComboBox x:ConnectionId='19'
+                        <ComboBox x:ConnectionId='28'
                             x:Name="ThemeCombo"
                             Grid.Column="1"
                                                                           >
@@ -44,10 +44,60 @@
                         </ComboBox>
                     </Grid>
 
-                    <ToggleSwitch x:ConnectionId='18'
+                    <ToggleSwitch x:ConnectionId='25'
                         x:Name="FahrenheitToggle"
                         Header="Use Fahrenheit"
                                                            />
+
+                    <Grid ColumnSpacing="16" Padding="0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="240" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="2">
+                            <TextBlock Style="{StaticResource SettingLabelStyle}" Text="Tray icon temperature" />
+                            <TextBlock Style="{StaticResource SettingDescriptionStyle}"
+                                       Text="Draws the selected temperature on the notification-area icon. Colors follow the warning and critical thresholds." />
+                            <TextBlock x:ConnectionId='27' x:Name="CpuSensorStatusText"
+                                       Style="{StaticResource CaptionStyle}"
+                                       Text="" />
+                        </StackPanel>
+                        <ComboBox x:ConnectionId='26'
+                            x:Name="TrayTempCombo"
+                            Grid.Column="1"
+                                                                             >
+                            <ComboBoxItem Content="CPU temperature" Tag="Cpu" />
+                            <ComboBoxItem Content="Cooler liquid" Tag="Liquid" />
+                            <ComboBoxItem Content="Alternate CPU / liquid" Tag="Alternate" />
+                            <ComboBoxItem Content="Application icon" Tag="Off" />
+                        </ComboBox>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="4">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Notifications" />
+
+                    <ToggleSwitch x:ConnectionId='22'
+                        x:Name="NotificationsToggle"
+                        Header="Show temperature, fan and pump alarms in Windows"
+                                                              />
+
+                    <TextBox x:ConnectionId='23'
+                        x:Name="NotificationTitleBox"
+                        Header="Notification title"
+                        PlaceholderText="ChillControl"
+                        MaxLength="60"
+                                                                   />
+
+                    <Button x:ConnectionId='24'
+                        Content="Send test notification"
+                        HorizontalAlignment="Left"
+                                                       />
+
+                    <TextBlock Style="{StaticResource CaptionStyle}"
+                               Text="Alarms appear in Action Center with the title above. If Windows blocks notifications, a balloon is shown in the notification area instead. CPU temperature is read natively from the processor's thermal sensor through the signed PawnIO driver; no other application needs to run." />
                 </StackPanel>
             </Border>
 
@@ -55,22 +105,22 @@
                 <StackPanel Spacing="4">
                     <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Startup and window" />
 
-                    <ToggleSwitch x:ConnectionId='14'
+                    <ToggleSwitch x:ConnectionId='18'
                         x:Name="StartupToggle"
                         Header="Run when I sign in to Windows"
                                                         />
 
-                    <ToggleSwitch x:ConnectionId='15'
+                    <ToggleSwitch x:ConnectionId='19'
                         x:Name="StartMinimizedToggle"
                         Header="Start minimized to the notification area"
                                                                />
 
-                    <ToggleSwitch x:ConnectionId='16'
+                    <ToggleSwitch x:ConnectionId='20'
                         x:Name="MinimizeToTrayToggle"
                         Header="Minimize to the notification area"
                                                                />
 
-                    <ToggleSwitch x:ConnectionId='17'
+                    <ToggleSwitch x:ConnectionId='21'
                         x:Name="CloseToTrayToggle"
                         Header="Close button hides the window instead of exiting"
                                                             />
@@ -81,12 +131,12 @@
                 <StackPanel Spacing="4">
                     <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="Device and logging" />
 
-                    <ToggleSwitch x:ConnectionId='10'
+                    <ToggleSwitch x:ConnectionId='14'
                         x:Name="DemoToggle"
                         Header="Demo mode (simulated telemetry, no device required)"
                                                      />
 
-                    <ToggleSwitch x:ConnectionId='11'
+                    <ToggleSwitch x:ConnectionId='15'
                         x:Name="LogToggle"
                         Header="Write a telemetry log file"
                                                     />
@@ -101,7 +151,7 @@
                             <TextBlock Style="{StaticResource SettingDescriptionStyle}"
                                        Text="How often a line is written to the daily log file." />
                         </StackPanel>
-                        <controls:NumericBox x:ConnectionId='13'
+                        <controls:NumericBox x:ConnectionId='17'
                             x:Name="LogIntervalBox"
                             Grid.Column="1"
                             Minimum="1"
@@ -119,7 +169,7 @@
                             <TextBlock Style="{StaticResource SettingDescriptionStyle}"
                                        Text="Rolling window used by the dashboard and temperature page." />
                         </StackPanel>
-                        <controls:NumericBox x:ConnectionId='12'
+                        <controls:NumericBox x:ConnectionId='16'
                             x:Name="StatsWindowBox"
                             Grid.Column="1"
                             Minimum="1"
@@ -133,18 +183,43 @@
                 <StackPanel Spacing="12">
                     <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="USB driver" />
 
-                    <TextBlock x:ConnectionId='6' x:Name="DriverStatusText"
+                    <TextBlock x:ConnectionId='10' x:Name="DriverStatusText"
                                Style="{StaticResource SettingDescriptionStyle}"
                                Text="" />
 
                     <StackPanel Orientation="Horizontal" Spacing="10">
-                        <Button x:ConnectionId='7' Content="Install / repair driver"                             />
-                        <Button x:ConnectionId='8' Content="Check driver status"                           />
-                        <Button x:ConnectionId='9' Content="Uninstall driver"                               />
+                        <Button x:ConnectionId='11' Content="Install / repair driver"                             />
+                        <Button x:ConnectionId='12' Content="Check driver status"                           />
+                        <Button x:ConnectionId='13' Content="Uninstall driver"                               />
                     </StackPanel>
 
                     <TextBlock Style="{StaticResource CaptionStyle}"
                                Text="Uses the signed USBXpress package from the Driver folder. Installing or removing it requires administrator rights." />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorderStyle}">
+                <StackPanel Spacing="12">
+                    <TextBlock Style="{StaticResource SectionHeaderStyle}" Text="CPU sensor driver (PawnIO)" />
+
+                    <TextBlock x:ConnectionId='6' x:Name="PawnIoStatusText"
+                               Style="{StaticResource SettingDescriptionStyle}"
+                               Text="" />
+
+                    <ProgressBar x:ConnectionId='7' x:Name="PawnIoProgress"
+                                 IsIndeterminate="True"
+                                 Visibility="Collapsed" />
+
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Button x:ConnectionId='8' x:Name="InstallPawnIoButton"
+                                Content="Download and install driver"
+                                                            />
+                        <Button x:ConnectionId='9' Content="Check sensor status"                           />
+                        <HyperlinkButton Content="pawnio.eu" NavigateUri="https://pawnio.eu/" />
+                    </StackPanel>
+
+                    <TextBlock Style="{StaticResource CaptionStyle}"
+                               Text="Reads the CPU thermal sensor through the signed PawnIO kernel driver. The setup is downloaded from the official PawnIO release and verified before it is installed; no other monitoring application is used. The uninstaller leaves PawnIO in place because other tools may share it." />
                 </StackPanel>
             </Border>
 

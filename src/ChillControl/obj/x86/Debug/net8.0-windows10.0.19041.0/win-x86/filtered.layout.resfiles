@@ -40,6 +40,8 @@ Pages\LightingPage.xbf
 Pages\SettingsPage.xbf
 Pages\SystemInfoPage.xbf
 Pages\TemperaturePage.xbf
+PawnIo-COPYING.txt
+PawnIo-README.txt
 Driver\aseusbcc.cat
 Driver\AseUSBCC.inf
 Driver\Check-Driver.cmd

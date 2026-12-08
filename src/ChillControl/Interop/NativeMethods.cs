@@ -48,6 +48,8 @@ internal static class NativeMethods
 
     public const int GWLP_USERDATA = -21;
 
+    public const int SM_CXSMICON = 49;
+
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
     public struct NOTIFYICONDATAW
     {
@@ -107,6 +109,9 @@ internal static class NativeMethods
 
     [DllImport("user32.dll", SetLastError = true)]
     public static extern IntPtr LoadIconW(IntPtr hInstance, IntPtr lpIconName);
+
+    [DllImport("user32.dll")]
+    public static extern int GetSystemMetrics(int nIndex);
 
     public static readonly IntPtr IDI_APPLICATION = (IntPtr)32512;
 

@@ -16,7 +16,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyDescriptionAttribute("Modern WinUI 3 control panel for Antec ChillControl USB coolers (Windows 10 / 11)" +
     ".")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("2.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("2.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("2.0.0+fe64ec5980f62921942d3348f15fe7da1ba32520")]
 [assembly: System.Reflection.AssemblyProductAttribute("ChillControl")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ChillControl")]
 [assembly: System.Reflection.AssemblyVersionAttribute("2.0.0.0")]

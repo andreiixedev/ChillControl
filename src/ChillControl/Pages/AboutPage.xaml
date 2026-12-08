@@ -10,7 +10,7 @@
                 <Image Width="72" Height="72" Source="ms-appx:///Assets/applogo.png" />
                 <StackPanel VerticalAlignment="Center" Spacing="2">
                     <TextBlock Style="{StaticResource PageTitleStyle}" Text="ChillControl" />
-                    <TextBlock x:Name="VersionText" Style="{StaticResource PageSubtitleStyle}" Text="Version 2.0" />
+                    <TextBlock x:Name="VersionText" Style="{StaticResource PageSubtitleStyle}" Text="Version 2.1" />
                 </StackPanel>
             </StackPanel>
 
