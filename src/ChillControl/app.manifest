@@ -21,20 +21,6 @@
     </application>
   </compatibility>
 
-  <!--
-    Reading the CPU digital thermal sensor requires MSR access through the
-    signed PawnIO kernel driver, which is only available to elevated processes.
-    Autostart uses a Task Scheduler entry with "highest privileges" so logon
-    does not show a UAC prompt.
-  -->
-  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
-    <security>
-      <requestedPrivileges>
-        <requestedExecutionLevel level="requireAdministrator" uiAccess="false" />
-      </requestedPrivileges>
-    </security>
-  </trustInfo>
-
   <application xmlns="urn:schemas-microsoft-com:asm.v3">
     <windowsSettings>
       <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/PM</dpiAware>

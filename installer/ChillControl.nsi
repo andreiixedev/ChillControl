@@ -8,7 +8,7 @@ Unicode true
 !include "FileFunc.nsh"
 
 !define APP_NAME      "ChillControl"
-!define APP_VERSION   "2.1.0"
+!define APP_VERSION   "2.0.0"
 !define APP_PUBLISHER "ChillControl community rewrite"
 !define APP_EXE       "ChillControl.exe"
 !define APP_REGKEY    "Software\Microsoft\Windows\CurrentVersion\Uninstall\ChillControl"
@@ -23,10 +23,10 @@ RequestExecutionLevel admin
 SetCompressor /SOLID lzma
 SetCompressorDictSize 64
 
-VIProductVersion "2.1.0.0"
+VIProductVersion "2.0.0.0"
 VIAddVersionKey "ProductName"     "${APP_NAME}"
 VIAddVersionKey "ProductVersion"  "${APP_VERSION}"
-VIAddVersionKey "FileVersion"     "2.1.0.0"
+VIAddVersionKey "FileVersion"     "2.0.0.0"
 VIAddVersionKey "FileDescription" "${APP_NAME} Setup"
 VIAddVersionKey "CompanyName"     "${APP_PUBLISHER}"
 VIAddVersionKey "LegalCopyright"  "Interoperability rewrite of ChillControl V 1.2.0.0"
@@ -56,8 +56,8 @@ VIAddVersionKey "LegalCopyright"  "Interoperability rewrite of ChillControl V 1.
 ; Localized strings
 ; ---------------------------------------------------------------------------
 
-LangString WELCOME_TEXT ${LANG_ROMANIAN} "Se instaleaza ${APP_NAME} ${APP_VERSION}, driverul USB pentru coolerul Antec ChillControl si driverul semnat PawnIO pentru temperatura CPU.$\r$\n$\r$\nEste necesar Windows 10/11 x64."
-LangString WELCOME_TEXT ${LANG_ENGLISH}  "This will install ${APP_NAME} ${APP_VERSION}, the USB driver for the Antec ChillControl cooler and the signed PawnIO driver for CPU temperature.$\r$\n$\r$\nWindows 10/11 x64 is required."
+LangString WELCOME_TEXT ${LANG_ROMANIAN} "Se instaleaza ${APP_NAME} ${APP_VERSION} si driverul USB pentru coolerul Antec ChillControl.$\r$\n$\r$\nEste necesar Windows 10/11 x64."
+LangString WELCOME_TEXT ${LANG_ENGLISH}  "This will install ${APP_NAME} ${APP_VERSION} and the USB driver for the Antec ChillControl cooler.$\r$\n$\r$\nWindows 10/11 x64 is required."
 
 LangString DESC_APP ${LANG_ROMANIAN} "${APP_NAME} si driverul USB (obligatoriu)."
 LangString DESC_APP ${LANG_ENGLISH}  "${APP_NAME} and the USB driver (required)."
@@ -67,9 +67,6 @@ LangString DESC_DESKTOP ${LANG_ENGLISH}  "Create a shortcut on the desktop."
 
 LangString DRIVER_FAILED ${LANG_ROMANIAN} "Driverul USB nu a putut fi instalat. Puteti reincerca din aplicatie: Settings > USB driver > Install / repair driver."
 LangString DRIVER_FAILED ${LANG_ENGLISH}  "The USB driver could not be installed. You can retry from the application: Settings > USB driver > Install / repair driver."
-
-LangString PAWNIO_FAILED ${LANG_ROMANIAN} "Driverul pentru senzorul de temperatura CPU (PawnIO) nu a putut fi instalat. Temperatura CPU va fi ascunsa pana il instalati de la pawnio.eu."
-LangString PAWNIO_FAILED ${LANG_ENGLISH}  "The CPU temperature sensor driver (PawnIO) could not be installed. CPU temperature stays hidden until you install it from pawnio.eu."
 
 LangString REMOVE_SETTINGS ${LANG_ROMANIAN} "Stergeti setarile si logurile ${APP_NAME}?"
 LangString REMOVE_SETTINGS ${LANG_ENGLISH}  "Remove ${APP_NAME} settings and telemetry logs?"
@@ -134,28 +131,6 @@ Section "ChillControl (required)" SecApp
   ${AndIf} $0 != 2
     DetailPrint "Driver setup returned code $0."
     MessageBox MB_ICONEXCLAMATION|MB_OK "$(DRIVER_FAILED)$\r$\n$\r$\n(code $0)"
-  ${EndIf}
-
-  ; CPU temperature needs the signed PawnIO kernel driver. It is shared with
-  ; other monitoring tools, so it is installed only when missing and never
-  ; removed by our uninstaller.
-  DetailPrint "Checking the CPU sensor driver (PawnIO)..."
-  ReadRegStr $0 HKLM "SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PawnIO" "DisplayVersion"
-  ${If} $0 == ""
-    IfFileExists "$INSTDIR\PawnIO_setup.exe" 0 pawnio_missing
-    DetailPrint "Installing PawnIO..."
-    nsExec::ExecToLog '"$INSTDIR\PawnIO_setup.exe" -install -silent'
-    Pop $0
-    ${If} $0 != 0
-      DetailPrint "PawnIO setup returned code $0."
-      MessageBox MB_ICONEXCLAMATION|MB_OK "$(PAWNIO_FAILED)$\r$\n$\r$\n(code $0)"
-    ${EndIf}
-    Goto pawnio_done
-    pawnio_missing:
-      DetailPrint "PawnIO_setup.exe is missing from the package."
-    pawnio_done:
-  ${Else}
-    DetailPrint "PawnIO $0 is already installed."
   ${EndIf}
 SectionEnd
 

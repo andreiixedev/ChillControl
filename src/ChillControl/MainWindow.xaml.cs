@@ -33,9 +33,6 @@ public sealed partial class MainWindow : Window
     private bool _hiddenToTray;
     private string _currentTag = string.Empty;
     private bool _suppressSelection;
-    private bool _shutdown;
-    private long _lastTraySwap;
-    private bool _trayShowCpu = true;
 
     public MainWindow(bool startHidden)
     {
@@ -72,20 +69,13 @@ public sealed partial class MainWindow : Window
         _tray.MinimizeRequested += (_, _) => HideToTray();
         _tray.DeviceChanged += (_, _) => App.Current.Device.RequestReconnect();
 
-        _lastTraySwap = Environment.TickCount64;
-
         var app = App.Current;
         app.Device.StatusChanged += Device_StatusChanged;
         app.Device.SampleReceived += Device_SampleReceived;
-        app.Device.AlarmTriggered += Device_AlarmTriggered;
-        app.Settings.Changed += Settings_Changed;
-        app.CpuTemperature.Changed += CpuTemperature_Changed;
 
         Nav.SelectedItem = Nav.MenuItems[0];
         Navigate("dashboard");
         UpdateStatus(app.Device.Status);
-        UpdateTrayTooltip(app.Telemetry.Latest);
-        UpdateTrayTemperature(app.Telemetry.Latest);
 
         if (startHidden)
             HideToTray();
@@ -147,11 +137,6 @@ public sealed partial class MainWindow : Window
 
     private void Shutdown()
     {
-        if (_shutdown)
-            return;
-
-        _shutdown = true;
-
         try
         {
             App.Current.Device.Stop();
@@ -159,16 +144,6 @@ public sealed partial class MainWindow : Window
         catch
         {
             // Shutdown. That's it
-        }
-
-        try
-        {
-            App.Current.CpuTemperature.Stop();
-            App.Current.Notifications.Dispose();
-        }
-        catch
-        {
-            // Shutdown is best effort.
         }
 
         _tray.Dispose();
@@ -227,133 +202,12 @@ public sealed partial class MainWindow : Window
     {
         DispatcherQueue.TryEnqueue(() =>
         {
-            UpdateTrayTooltip(sample);
-            UpdateTrayTemperature(sample);
-        });
-    }
-
-    private void CpuTemperature_Changed(object? sender, EventArgs e)
-    {
-        DispatcherQueue.TryEnqueue(() =>
-        {
-            var sample = App.Current.Telemetry.Latest;
-            UpdateTrayTooltip(sample);
-            UpdateTrayTemperature(sample);
-        });
-    }
-
-    private void Settings_Changed(object? sender, EventArgs e)
-    {
-        DispatcherQueue.TryEnqueue(() =>
-        {
-            _lastTraySwap = Environment.TickCount64;
-            _trayShowCpu = true;
-            var sample = App.Current.Telemetry.Latest;
-            UpdateTrayTooltip(sample);
-            UpdateTrayTemperature(sample);
-        });
-    }
-
-    private void Device_AlarmTriggered(object? sender, AlarmEventArgs e)
-    {
-        DispatcherQueue.TryEnqueue(() =>
-        {
             var settings = App.Current.Settings.Current;
-            if (!settings.NotificationsEnabled)
-                return;
-
-            var title = string.IsNullOrWhiteSpace(settings.NotificationTitle)
-                ? "ChillControl"
-                : settings.NotificationTitle.Trim();
-
-            var shown = App.Current.Notifications.Show($"{title} · {e.Title}", e.Message);
-            if (!shown)
-                _tray.ShowBalloon(title, e.Message, e.Critical);
+            var temp = sample.TempFor(settings.Fahrenheit);
+            _tray.UpdateTooltip(
+                $"ChillControl\n" +
+                $"Liquid {temp:0.0}{settings.TemperatureUnit} · Fan {sample.FanRpm:0} RPM · Pump {sample.PumpRpm:0} RPM");
         });
-    }
-
-    private void UpdateTrayTooltip(TelemetrySample? sample)
-    {
-        var settings = App.Current.Settings.Current;
-        var cpu = App.Current.CpuTemperature.Celsius;
-
-        var tip = "ChillControl\n";
-
-        if (sample is { } latest && !double.IsNaN(latest.LiquidTempC))
-        {
-            tip += $"Liquid {latest.TempFor(settings.Fahrenheit):0.0}{settings.TemperatureUnit}" +
-                   $" · Fan {latest.FanRpm:0} RPM · Pump {latest.PumpRpm:0} RPM";
-        }
-        else
-        {
-            tip += "Cooler not connected";
-        }
-
-        tip += cpu is { } c
-            ? $"\nCPU {settings.DisplayTemperature(c):0.0}{settings.TemperatureUnit} ({App.Current.CpuTemperature.Source})"
-            : "\nCPU temperature unavailable";
-
-        _tray.UpdateTooltip(tip);
-    }
-
-    private void UpdateTrayTemperature(TelemetrySample? sample)
-    {
-        var settings = App.Current.Settings.Current;
-        var source = settings.TrayTemperatureSource;
-
-        if (string.Equals(source, "Off", StringComparison.OrdinalIgnoreCase))
-        {
-            _tray.ClearTemperatureIcon();
-            return;
-        }
-
-        double? liquid = sample is { } latest && !double.IsNaN(latest.LiquidTempC)
-            ? latest.LiquidTempC
-            : null;
-        double? cpu = App.Current.CpuTemperature.Celsius;
-
-        var alternate = string.Equals(source, "Alternate", StringComparison.OrdinalIgnoreCase);
-        var useCpu = string.Equals(source, "Cpu", StringComparison.OrdinalIgnoreCase);
-
-        if (alternate)
-        {
-            if (Environment.TickCount64 - _lastTraySwap >= 5000)
-            {
-                _lastTraySwap = Environment.TickCount64;
-                _trayShowCpu = !_trayShowCpu;
-            }
-
-            useCpu = _trayShowCpu;
-            if (useCpu && cpu is null)
-                useCpu = false;
-            else if (!useCpu && liquid is null)
-                useCpu = true;
-        }
-
-        var celsius = useCpu ? cpu : liquid;
-        if (celsius is null)
-        {
-            // Never show a made-up CPU value: without Core Temp (or another real
-            // CPU sensor) the tray keeps the normal application icon.
-            _tray.ClearTemperatureIcon();
-            return;
-        }
-
-        var display = settings.DisplayTemperature(celsius.Value);
-        var text = Math.Round(display).ToString("0", CultureInfo.InvariantCulture);
-
-        var warning = useCpu ? 75.0 : 45.0;
-        var critical = useCpu ? 90.0 : 55.0;
-
-        var color = celsius.Value >= critical
-            ? System.Drawing.Color.FromArgb(255, 239, 68, 68)
-            : celsius.Value >= warning
-                ? System.Drawing.Color.FromArgb(255, 245, 158, 11)
-                : useCpu
-                    ? System.Drawing.Color.FromArgb(255, 20, 184, 166)
-                    : System.Drawing.Color.FromArgb(255, 14, 165, 233);
-
-        _tray.UpdateTemperatureIcon(text, color);
     }
 
     private void UpdateStatus(DeviceStatus status)

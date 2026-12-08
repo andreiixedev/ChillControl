@@ -9,9 +9,6 @@ public sealed class AppSettings
     public int RunningMode { get; set; } = 0;
 
     public bool Fahrenheit { get; set; }
-    public string TrayTemperatureSource { get; set; } = "Cpu";
-    public bool NotificationsEnabled { get; set; } = true;
-    public string NotificationTitle { get; set; } = "ChillControl";
     public bool RunOnStartup { get; set; }
     public bool StartMinimized { get; set; }
     public bool MinimizeToTray { get; set; } = true;

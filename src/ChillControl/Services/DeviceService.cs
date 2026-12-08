@@ -184,8 +184,7 @@ public sealed class DeviceService : IDisposable
                 if (_connected)
                     CloseDevice();
                 SetStatus(new DeviceStatus(true, true, false, "Demo", null));
-                var demoSample = RunDemoTick();
-                CheckAlarms(settings, demoSample);
+                RunDemoTick();
                 await DelayAsync(1000, ct);
                 continue;
             }
@@ -519,7 +518,7 @@ public sealed class DeviceService : IDisposable
         });
     }
 
-    private TelemetrySample RunDemoTick()
+    private void RunDemoTick()
     {
         var fan = _random.Next(1150, 1500);
         var pump = _random.Next(2000, 2200);
@@ -527,7 +526,6 @@ public sealed class DeviceService : IDisposable
         var noise = fan * 0.0128 + 12.531;
         var sample = new TelemetrySample(DateTime.Now, temp, fan, pump, noise);
         Publish(sample);
-        return sample;
     }
 
     private void HandleBootloaderRequest()

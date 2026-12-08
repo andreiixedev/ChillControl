@@ -17,7 +17,7 @@ public sealed partial class AboutPage : Page
     }
 
     private static Version CurrentVersion =>
-        typeof(AboutPage).Assembly.GetName().Version ?? new Version(2, 1, 0, 0);
+        typeof(AboutPage).Assembly.GetName().Version ?? new Version(2, 0, 0, 0);
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
